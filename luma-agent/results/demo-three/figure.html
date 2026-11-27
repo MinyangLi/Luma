@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma · 三种情绪场景对比</title>
+<style>
+body{margin:0;background:#e6e9e4;font:15px system-ui;color:#1b3031}nav{max-width:1200px;margin:22px auto;display:flex;align-items:center;gap:24px;padding:0 20px}a{color:inherit}button{border:0;border-radius:7px;background:#214e49;color:#fff;padding:11px 18px;cursor:pointer}main{max-width:1200px;margin:auto}#comparison{display:block;width:100%;height:auto;box-shadow:0 10px 40px #20332f12}#png-preview{display:none}#status{margin-left:auto}footer{max-width:1200px;margin:20px auto;padding:0 20px;color:#596b66}
+</style>
+<nav><strong>Luma / 场景对比</strong><a href="comparison.svg" download>SVG 原图</a><button id="export">导出 PNG</button><a id="download" hidden download="Luma-three-emotions.png">下载 PNG</a><span id="status" role="status">2400 × 2672</span></nav>
+<main><img id="comparison" src="comparison.svg" alt="三种情绪与目标下，Reference 与 Resulting image 的真实场景对比"></main>
+<footer>三组为模拟情绪与明确用户目标。参数由 qwen4-max 读取九张场景参考图后产生，图片来自现有 Luma 渲染器；三组初始图片完全相同。<a href="results.json">完整输入与模型输出</a></footer>
+<img id="png-preview" alt="PNG 导出结果">
+<script>
+document.getElementById('export').onclick=async()=>{
+ const status=document.getElementById('status');status.textContent='正在导出…';
+ try{
+  const svg=await (await fetch('comparison.svg')).text(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
+  const c=document.createElement('canvas');c.width=2400;c.height=2672;c.getContext('2d').drawImage(img,0,0);
+  const png=c.toDataURL('image/png');document.getElementById('png-preview').src=png;
+  const link=document.getElementById('download');link.href=png;link.hidden=false;URL.revokeObjectURL(url);
+  status.textContent='PNG 已生成 · 2400 × 2672';
+ }catch(error){status.textContent='导出失败：'+String(error)}
+};
+</script>
+</html>

@@ -1,0 +1,65 @@
+{
+  "full_decode": "passed",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "video_frames": 1890,
+  "video_duration": 63,
+  "cut_checks": [
+    {
+      "case": "happy",
+      "view": "overview",
+      "cut_frame": 270,
+      "cut_seconds": 9.021354,
+      "hard_cut_verified": true,
+      "maximum_match_mse": 1.2625332270069112
+    },
+    {
+      "case": "happy",
+      "view": "immersive",
+      "cut_frame": 450,
+      "cut_seconds": 15.021354,
+      "hard_cut_verified": true,
+      "maximum_match_mse": 1.693208399787347
+    },
+    {
+      "case": "sad",
+      "view": "overview",
+      "cut_frame": 810,
+      "cut_seconds": 27.021354,
+      "hard_cut_verified": true,
+      "maximum_match_mse": 0.9246012759170654
+    },
+    {
+      "case": "sad",
+      "view": "immersive",
+      "cut_frame": 990,
+      "cut_seconds": 33.021354,
+      "hard_cut_verified": true,
+      "maximum_match_mse": 1.3481791600212654
+    },
+    {
+      "case": "angry",
+      "view": "overview",
+      "cut_frame": 1350,
+      "cut_seconds": 45.021354,
+      "hard_cut_verified": true,
+      "maximum_match_mse": 0.9050239234449761
+    },
+    {
+      "case": "angry",
+      "view": "immersive",
+      "cut_frame": 1530,
+      "cut_seconds": 51.021354,
+      "hard_cut_verified": true,
+      "maximum_match_mse": 1.3383971291866028
+    }
+  ],
+  "source_speech_rms": {
+    "happy": 0.021076902747154236,
+    "sad": 0.016534416005015373,
+    "angry": 0.17891673743724823
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "duration_seconds": 63,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "edit": "hard cuts; actual rendered scenes; original source video/audio",
+  "reference": {
+    "brightness": 65,
+    "temperature": 4000,
+    "color": "#EDC58C"
+  },
+  "timeline": [
+    {
+      "id": "happy",
+      "start": 3,
+      "end": 21,
+      "far_result_at": 9,
+      "near_reference_at": 13,
+      "near_result_at": 15
+    },
+    {
+      "id": "sad",
+      "start": 21,
+      "end": 39,
+      "far_result_at": 27,
+      "near_reference_at": 31,
+      "near_result_at": 33
+    },
+    {
+      "id": "angry",
+      "start": 39,
+      "end": 57,
+      "far_result_at": 45,
+      "near_reference_at": 49,
+      "near_result_at": 51
+    }
+  ],
+  "sessions": [
+    {
+      "id": "happy",
+      "session_id": "v3-abf777a3e3ed43769f80488267e65b86",
+      "video": "01-01-03-02-01-01-01.mp4",
+      "target": {
+        "brightness": 85,
+        "color": "#FF9A60",
+        "temperature": 3200
+      }
+    },
+    {
+      "id": "sad",
+      "session_id": "v3-d53b4d575fc14a5fa5a242a4a0a79982",
+      "video": "01-01-04-02-01-02-01.mp4",
+      "target": {
+        "brightness": 85,
+        "color": "#A9C6E6",
+        "temperature": 5800
+      }
+    },
+    {
+      "id": "angry",
+      "session_id": "v3-944bd96c56f241c084006c5391effd4a",
+      "video": "01-01-05-02-01-01-01.mp4",
+      "target": {
+        "brightness": 30,
+        "color": "#C99A6B",
+        "temperature": 2600
+      }
+    }
+  ],
+  "source": "RAVDESS, Livingstone & Russo (2018), CC BY-NC-SA 4.0"
+}

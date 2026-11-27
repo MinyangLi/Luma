@@ -1,0 +1,68 @@
+[
+  {
+    "emotion_label": "happy",
+    "filename": "01-01-03-02-01-01-01.mp4",
+    "archive_member": "Actor_01/01-01-03-02-01-01-01.mp4",
+    "seconds": 8.466,
+    "actual_result": {
+      "request_id": "60a3beee-fa1a-4eb7-a554-668d8ee7ddb7",
+      "emotion": "happy",
+      "status": "estimated",
+      "confidence": 0.9500542670488359,
+      "activity_level": null,
+      "sources": [
+        "face",
+        "voice"
+      ]
+    }
+  },
+  {
+    "emotion_label": "sad",
+    "filename": "01-01-04-02-01-01-01.mp4",
+    "archive_member": "Actor_01/01-01-04-02-01-01-01.mp4",
+    "seconds": 3.322,
+    "actual_result": {
+      "request_id": "3fa56557-1e8e-4350-88c5-f445e64fe9db",
+      "emotion": "neutral",
+      "status": "estimated",
+      "confidence": 0.8520820736885071,
+      "activity_level": null,
+      "sources": [
+        "voice"
+      ]
+    }
+  },
+  {
+    "emotion_label": "angry",
+    "filename": "01-01-05-02-01-01-01.mp4",
+    "archive_member": "Actor_01/01-01-05-02-01-01-01.mp4",
+    "seconds": 3.497,
+    "actual_result": {
+      "request_id": "060e8f60-5d83-42ed-a9ff-1502c5d3a188",
+      "emotion": "angry",
+      "status": "estimated",
+      "confidence": 0.8389462232589722,
+      "activity_level": null,
+      "sources": [
+        "face",
+        "voice"
+      ]
+    }
+  },
+  {
+    "emotion_label": "sad",
+    "filename": "01-01-04-02-01-02-01.mp4",
+    "archive_member": "Actor_01/01-01-04-02-01-02-01.mp4",
+    "seconds": 2.439,
+    "actual_result": {
+      "request_id": "abe71f89-0989-4e3e-bdd0-57ee2ee5a108",
+      "emotion": "sad",
+      "status": "estimated",
+      "confidence": 1.0,
+      "activity_level": null,
+      "sources": [
+        "voice"
+      ]
+    }
+  }
+]

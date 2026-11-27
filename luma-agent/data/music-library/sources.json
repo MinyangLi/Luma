@@ -1,0 +1,110 @@
+[
+  {
+    "id": "calm-clair-de-lune",
+    "category": "calm",
+    "title": "月光 / Clair de lune",
+    "artist": "Claude Debussy / David O",
+    "kind": "full",
+    "source": "https://davidomusic.net/clairdelune",
+    "url": "https://davidomusic.net/s/clair-de-lune.mp3",
+    "ext": "mp3",
+    "rights": "Performer explicitly permits use, editing and broadcast without restriction.",
+    "credit": "Clair de lune by Claude Debussy, performed by David O. Source: https://davidomusic.net/clairdelune"
+  },
+  {
+    "id": "calm-reverie",
+    "category": "calm",
+    "title": "梦幻曲 / Rêverie",
+    "artist": "Claude Debussy / Simone Renzi",
+    "kind": "full",
+    "source": "https://orangefreesounds.com/reverie-debussy/",
+    "url": "https://www.orangefreesounds.com/wp-content/uploads/2017/06/Reverie-debussy.mp3",
+    "ext": "mp3",
+    "rights": "CC BY-NC 3.0; attribution and non-commercial use required.",
+    "credit": "Rêverie by Claude Debussy, performed by Simone Renzi. Source: https://orangefreesounds.com/reverie-debussy/ — CC BY-NC 3.0 https://creativecommons.org/licenses/by-nc/3.0/"
+  },
+  {
+    "id": "calm-gymnopedie-1",
+    "category": "calm",
+    "title": "第一号吉姆诺佩迪 / Gymnopédie No. 1",
+    "artist": "Erik Satie / Robin Alciatore",
+    "kind": "full",
+    "source": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+    "ext": "ogg",
+    "rights": "Recording released to public domain by Robin Alciatore; source requests Musopen attribution.",
+    "credit": "Gymnopédie No. 1 by Erik Satie, performed by Robin Alciatore. Musopen / Wikimedia Commons. Public domain."
+  },
+  {
+    "id": "happy-sky-high",
+    "category": "happy",
+    "title": "Sky High",
+    "artist": "Elektronomia",
+    "kind": "full",
+    "source": "https://ncs.io/skyhigh",
+    "url": "https://ncs.io/api/download/skyhigh",
+    "ext": "mp3",
+    "rights": "NCS usage policy, https://ncs.io/usage-policy ; free download is not unrestricted redistribution.",
+    "credit": "Song: Elektronomia - Sky High [NCS Release]\nMusic provided by NoCopyrightSounds\nFree Download/Stream: https://ncs.io/skyhigh"
+  },
+  {
+    "id": "happy-invincible",
+    "category": "happy",
+    "title": "Invincible",
+    "artist": "DEAF KEV",
+    "kind": "full",
+    "source": "https://ncs.io/invincible",
+    "url": "https://ncs.io/api/download/invincible",
+    "ext": "mp3",
+    "rights": "NCS usage policy, https://ncs.io/usage-policy ; free download is not unrestricted redistribution.",
+    "credit": "Song: DEAF KEV - Invincible [NCS Release]\nMusic provided by NoCopyrightSounds\nFree Download/Stream: https://ncs.io/invincible"
+  },
+  {
+    "id": "happy-second-waltz-preview",
+    "category": "happy",
+    "title": "第二圆舞曲 / The Second Waltz, Op. 99a",
+    "artist": "Dmitri Shostakovich / André Rieu & Johann Strauss Orchestra",
+    "kind": "official_preview",
+    "source": "https://music.apple.com/us/album/the-second-waltz-op-99a/1776351591?i=1776351597",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/bb/09/4dbb09c9-40f9-2e43-789b-a841b7093aa7/mzaf_13902093099569545175.plus.aac.p.m4a",
+    "ext": "m4a",
+    "rights": "Official Apple/iTunes promotional preview, not an open-license background track. Reference audition only; no redistribution grant established.",
+    "credit": "The Second Waltz, Op. 99a — André Rieu & Johann Strauss Orchestra. Official Apple/iTunes preview."
+  },
+  {
+    "id": "angry-thunder-god-preview",
+    "category": "angry",
+    "title": "Twilight of the Thunder God",
+    "artist": "Amon Amarth",
+    "kind": "official_preview",
+    "source": "https://music.apple.com/us/album/twilight-of-the-thunder-god/288236836?i=288236837",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/64/cd/f664cd1e-15a4-11e6-cbd7-552ad7376edf/mzaf_17587207097048251513.plus.aac.p.m4a",
+    "ext": "m4a",
+    "rights": "Official Apple/iTunes promotional preview, not an open-license background track. Reference audition only; no redistribution grant established.",
+    "credit": "Twilight of the Thunder God — Amon Amarth. Official Apple/iTunes preview."
+  },
+  {
+    "id": "angry-stranded-preview",
+    "category": "angry",
+    "title": "Stranded",
+    "artist": "Gojira",
+    "kind": "official_preview",
+    "source": "https://music.apple.com/us/album/stranded/1104432592?i=1104432807",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/2d/ca/d12dca9e-05d1-c86e-2836-f603822ebdd7/mzaf_9806676577959955015.plus.aac.p.m4a",
+    "ext": "m4a",
+    "rights": "Official Apple/iTunes promotional preview, not an open-license background track. Reference audition only; no redistribution grant established.",
+    "credit": "Stranded — Gojira. Official Apple/iTunes preview."
+  },
+  {
+    "id": "angry-fuel-live-preview",
+    "category": "angry",
+    "title": "Fuel (Live)",
+    "artist": "Metallica",
+    "kind": "official_preview",
+    "source": "https://music.apple.com/us/album/fuel-live/679166887?i=679167183",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/cb/f6/51cbf68a-de6e-7442-e3ad-539648c658b1/mzaf_9971487208015845543.plus.aac.p.m4a",
+    "ext": "m4a",
+    "rights": "Official Apple/iTunes promotional preview, not an open-license background track. Reference audition only; no redistribution grant established.",
+    "credit": "Fuel (Live) — Metallica, Metallica Through the Never. Official Apple/iTunes preview."
+  }
+]

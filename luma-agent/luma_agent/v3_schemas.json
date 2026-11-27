@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:luma:contracts:1.0",
+  "$defs": {
+    "Observation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "type": "string"
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "captured_at_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "mock",
+            "replay",
+            "live"
+          ]
+        },
+        "goal": {
+          "type": "string",
+          "enum": [
+            "adaptive",
+            "relax",
+            "focus",
+            "social"
+          ]
+        },
+        "modalities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "face",
+                  "voice",
+                  "pose",
+                  "text"
+                ]
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "valence": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "arousal": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "quality": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "age_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60000
+              },
+              "model_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "name",
+              "available",
+              "valence",
+              "arousal",
+              "quality",
+              "age_ms",
+              "model_version"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "schema_version",
+        "event_id",
+        "session_id",
+        "seq",
+        "captured_at_ms",
+        "source",
+        "goal",
+        "modalities"
+      ],
+      "additionalProperties": false
+    },
+    "Action": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "confirm",
+            "reject",
+            "manual",
+            "pause",
+            "resume"
+          ]
+        },
+        "proposal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "light": {
+          "type": "object",
+          "properties": {
+            "brightness": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 100
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 2200,
+              "maximum": 6500
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [
+            "brightness",
+            "temperature",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "request_id",
+        "session_id",
+        "expected_revision",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "Ack": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "command_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "applied",
+            "interrupted",
+            "failed"
+          ]
+        },
+        "actual_light": {
+          "type": "object",
+          "properties": {
+            "brightness": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 100
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 2200,
+              "maximum": 6500
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [
+            "brightness",
+            "temperature",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "request_id",
+        "session_id",
+        "command_id",
+        "status",
+        "actual_light"
+      ],
+      "additionalProperties": false
+    },
+    "Feedback": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "command_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "request_id",
+        "session_id",
+        "command_id",
+        "rating"
+      ],
+      "additionalProperties": false
+    },
+    "Light": {
+      "type": "object",
+      "properties": {
+        "brightness": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 100
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 2200,
+          "maximum": 6500
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      },
+      "required": [
+        "brightness",
+        "temperature",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "error",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "State": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "assist",
+            "manual",
+            "paused"
+          ]
+        },
+        "actual_light": {
+          "type": "object",
+          "properties": {
+            "brightness": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 100
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 2200,
+              "maximum": 6500
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [
+            "brightness",
+            "temperature",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "proposal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Proposal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "command": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Command"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "engine": {
+          "const": "rule-baseline-v1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "revision",
+        "mode",
+        "actual_light",
+        "proposal",
+        "command",
+        "engine"
+      ],
+      "additionalProperties": false
+    },
+    "Proposal": {
+      "type": "object",
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "created_at_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expires_at_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "clarify",
+            "accepted",
+            "rejected",
+            "expired"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "support": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "valence": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "arousal": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "reply": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "brightness": {
+                  "type": "number",
+                  "minimum": 10,
+                  "maximum": 100
+                },
+                "temperature": {
+                  "type": "number",
+                  "minimum": 2200,
+                  "maximum": 6500
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                }
+              },
+              "required": [
+                "brightness",
+                "temperature",
+                "color"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "mock",
+            "replay",
+            "live"
+          ]
+        }
+      },
+      "required": [
+        "proposal_id",
+        "created_at_ms",
+        "expires_at_ms",
+        "status",
+        "label",
+        "support",
+        "valence",
+        "arousal",
+        "reason",
+        "reply",
+        "target",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "Command": {
+      "type": "object",
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "proposal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "manual"
+          ]
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "brightness": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 100
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 2200,
+              "maximum": 6500
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [
+            "brightness",
+            "temperature",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "transition_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "applied",
+            "interrupted",
+            "failed"
+          ]
+        },
+        "created_at_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "command_id",
+        "origin",
+        "target",
+        "transition_ms",
+        "status",
+        "created_at_ms"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

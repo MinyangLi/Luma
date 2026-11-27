@@ -1,0 +1,8 @@
+{
+  "request_id": "67e550f7-c71b-48ab-8fee-dcb50be32527",
+  "emotion": "sad",
+  "status": "user_reported",
+  "confidence": null,
+  "activity_level": "low",
+  "sources": ["transcript", "pose"]
+}

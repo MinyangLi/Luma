@@ -1,0 +1,84 @@
+{
+  "files": 9,
+  "total_bytes": 41119941,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "calm-clair-de-lune",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 381.5,
+      "sha256_matches": true
+    },
+    {
+      "id": "calm-reverie",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 311.75325,
+      "sha256_matches": true,
+      "original_pcm_unchanged": true
+    },
+    {
+      "id": "calm-gymnopedie-1",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 183.588571,
+      "sha256_matches": true
+    },
+    {
+      "id": "happy-sky-high",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 236.254875,
+      "sha256_matches": true
+    },
+    {
+      "id": "happy-invincible",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 279.6,
+      "sha256_matches": true
+    },
+    {
+      "id": "happy-second-waltz-preview",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 30.000181,
+      "sha256_matches": true
+    },
+    {
+      "id": "angry-thunder-god-preview",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 30.0,
+      "sha256_matches": true
+    },
+    {
+      "id": "angry-stranded-preview",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 30.009002,
+      "sha256_matches": true
+    },
+    {
+      "id": "angry-fuel-live-preview",
+      "decode_ok": true,
+      "error": "",
+      "duration_seconds": 30.000998,
+      "sha256_matches": true
+    }
+  ],
+  "alternate_checks": [
+    {
+      "file": "audio/calm-reverie.m4a",
+      "bytes": 7536536,
+      "sha256": "39d605bf8b956bc1562da243cdc26471efaf15e89ae94da422ffa685c115a325",
+      "duration_seconds": 311.745306,
+      "codec": "aac",
+      "sample_rate": 44100,
+      "channels": 2,
+      "content_type": "audio/mp4",
+      "decode_ok": true
+    }
+  ]
+}

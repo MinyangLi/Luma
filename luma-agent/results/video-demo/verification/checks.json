@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "video": "01-01-03-02-01-01-01.mp4",
+      "a_output": {
+        "activity_level": null,
+        "confidence": 0.9500542670488359,
+        "emotion": "happy",
+        "request_id": "6623aa08-9f90-4732-b0ff-e9dc9db51eba",
+        "sources": [
+          "face",
+          "voice"
+        ],
+        "status": "estimated"
+      },
+      "actual_light": {
+        "brightness": 85,
+        "color": "#FF9A60",
+        "temperature": 3200
+      },
+      "model": "qwen4-max",
+      "image_count": 9,
+      "render_ack": "applied",
+      "session_id": "v3-abf777a3e3ed43769f80488267e65b86"
+    },
+    {
+      "video": "01-01-04-02-01-02-01.mp4",
+      "a_output": {
+        "activity_level": null,
+        "confidence": 1,
+        "emotion": "sad",
+        "request_id": "f1ba33a3-b22c-4fdd-8501-6d0592cb9160",
+        "sources": [
+          "voice"
+        ],
+        "status": "estimated"
+      },
+      "actual_light": {
+        "brightness": 85,
+        "color": "#A9C6E6",
+        "temperature": 5800
+      },
+      "model": "qwen4-max",
+      "image_count": 9,
+      "render_ack": "applied",
+      "session_id": "v3-d53b4d575fc14a5fa5a242a4a0a79982"
+    },
+    {
+      "video": "01-01-05-02-01-01-01.mp4",
+      "a_output": {
+        "activity_level": null,
+        "confidence": 0.8389462232589722,
+        "emotion": "angry",
+        "request_id": "b3fead74-7e77-489c-b456-19ea4f50a060",
+        "sources": [
+          "face",
+          "voice"
+        ],
+        "status": "estimated"
+      },
+      "actual_light": {
+        "brightness": 30,
+        "color": "#C99A6B",
+        "temperature": 2600
+      },
+      "model": "qwen4-max",
+      "image_count": 9,
+      "render_ack": "applied",
+      "session_id": "v3-944bd96c56f241c084006c5391effd4a"
+    }
+  ],
+  "ui_checks": {
+    "all_three_cases_in_both_views": true,
+    "reference_restored_exactly": true,
+    "instant_application": "direct room.apply; no transitionTo call in comparison-demo.js",
+    "video_loaded": {
+      "readyState": 4,
+      "error": null
+    },
+    "browser_console_errors": []
+  },
+  "feedback_submitted": false,
+  "screenshots": [
+    "near-reference.jpg",
+    "near-result.jpg",
+    "far-result.jpg"
+  ]
+}

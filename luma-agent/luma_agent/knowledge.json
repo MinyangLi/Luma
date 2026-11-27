@@ -1,0 +1,18 @@
+[
+  {
+    "id": "knowledge-calibration",
+    "kind": "knowledge",
+    "goal": "adaptive",
+    "text": "亮度、色温、氛围色需要通过当前渲染器的参考图理解。个人反馈优先于通用设计假设；参考图不是候选列表。",
+    "source": "Luma v3 参数标尺约定",
+    "evidence_type": "renderer_contract"
+  },
+  {
+    "id": "knowledge-personal-feedback",
+    "kind": "knowledge",
+    "goal": "adaptive",
+    "text": "同一用户实际评分、最终灯光和手动修正幅度是个性化依据。初次使用没有个人偏好证据；不能从情绪类别或模型自己的建议虚构喜好。",
+    "source": "Luma 用户反馈约定",
+    "evidence_type": "interaction_contract"
+  }
+]

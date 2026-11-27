@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma · 五组最终场景</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0c181b;color:#edf0d9;font:15px/1.7 system-ui,-apple-system,sans-serif}main{max-width:1400px;margin:auto;padding:36px 24px}.eyebrow{color:#b9ce91;letter-spacing:.2em;font-size:12px}h1{font-size:34px;margin:6px 0 12px}p{color:#b9c5bc}a{color:#c4df99;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}article{border:1px solid #35463f;background:#172729;border-radius:16px;overflow:hidden}article header{padding:16px 20px}article header span,.meta{font-size:12px;color:#a2b29d}h2{margin:0;font-size:24px}header b{font-size:12px;font-weight:400;color:#c4df99}img{display:block;width:100%;height:auto}.body{padding:16px 20px}.params{display:flex;gap:20px;align-items:center}.params strong{font-size:23px}.params small{font-size:12px;margin-left:3px;font-weight:400}code{font-size:12px}.links{display:flex;justify-content:space-between;font-size:12px;gap:10px}footer{margin-top:24px;border-top:1px solid #35463f;padding-top:18px;color:#98aa9d;font-size:13px}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style>
+<main><p style="padding:16px;border:1px solid #a89a64;border-radius:10px">旧版存档：以下是未接收图片的文本候选决策结果，不代表当前视觉决策系统。新版需要配置千问 Max 后重新运行。</p>
+<div class="eyebrow">LUMA / DEEPSEEK + RAG + V3</div>
+<h1>五组输入，五个最终场景。</h1>
+<p>使用你指定的五组模拟 A 输出。各组独立运行，无历史偏好；统一从客厅、晚上、65% / 4000 K / #EDC58C 开始，目标为 adaptive。前三组由真实 DeepSeek 调用选出建议并在 v3 中确认执行；中性输入等待目标澄清，不确定输入保持现状。</p>
+<a href="results.json">下载全部结果 JSON</a> · <a href="/">进入交互仿真</a>
+<div class="grid"><article>
+<header>
+<span>01 / happy</span>
+<h2>开心</h2>
+<b>已应用建议</b>
+</header>
+<a href="01-happy.jpg">
+<img src="01-happy.jpg" alt="开心输入的最终场景">
+</a>
+<div class="body">
+<div class="params">
+<strong>70<small>%</small>
+</strong>
+<strong>3800<small>K</small>
+</strong>
+<code>#EDC58C</code>
+</div>
+<p>当前目标为社交、情绪开心，参考暖亮光策略做小步调整：亮度略增、色温稍降，符合现有光环境且变化温和。</p>
+<p class="meta">llm · bm25 · propose</p>
+<div class="links">
+<a href="01-happy.json">完整输入与输出 JSON</a>
+<a href="/?session=v3-42a934da16fb4e8a9af247ae1082cc74">打开实际仿真 ↗</a>
+</div>
+</div>
+</article><article>
+<header>
+<span>02 / sad</span>
+<h2>悲伤</h2>
+<b>已应用建议</b>
+</header>
+<a href="02-sad.jpg">
+<img src="02-sad.jpg" alt="悲伤输入的最终场景">
+</a>
+<div class="body">
+<div class="params">
+<strong>55<small>%</small>
+</strong>
+<strong>3700<small>K</small>
+</strong>
+<code>#EDC58C</code>
+</div>
+<p>目标为放松且当前情绪低落、活动量低，采用小幅调暗并略降色温的渐进暖光方案更贴合放松策略。</p>
+<p class="meta">llm · bm25 · propose</p>
+<div class="links">
+<a href="02-sad.json">完整输入与输出 JSON</a>
+<a href="/?session=v3-44d8fe909ff34f8794b12efc4dc01f4e">打开实际仿真 ↗</a>
+</div>
+</div>
+</article><article>
+<header>
+<span>03 / angry</span>
+<h2>生气</h2>
+<b>已应用建议</b>
+</header>
+<a href="03-angry.jpg">
+<img src="03-angry.jpg" alt="生气输入的最终场景">
+</a>
+<div class="body">
+<div class="params">
+<strong>55<small>%</small>
+</strong>
+<strong>3700<small>K</small>
+</strong>
+<code>#EDC58C</code>
+</div>
+<p>当前目标为放松，且无明确个人约束；小幅调暗并略暖更符合渐进放松策略。</p>
+<p class="meta">llm · bm25 · propose</p>
+<div class="links">
+<a href="03-angry.json">完整输入与输出 JSON</a>
+<a href="/?session=v3-40a0a2a513ee4c57b0ddac7c4cbc9741">打开实际仿真 ↗</a>
+</div>
+</div>
+</article><article>
+<header>
+<span>04 / neutral</span>
+<h2>中性</h2>
+<b>保持初始场景</b>
+</header>
+<a href="04-neutral.jpg">
+<img src="04-neutral.jpg" alt="中性输入的最终场景">
+</a>
+<div class="body">
+<div class="params">
+<strong>65<small>%</small>
+</strong>
+<strong>4000<small>K</small>
+</strong>
+<code>#EDC58C</code>
+</div>
+<p>这次希望放松、专注还是交流？请选择目标。</p>
+<p class="meta">local_policy · bm25 · ask</p>
+<div class="links">
+<a href="04-neutral.json">完整输入与输出 JSON</a>
+<a href="/?session=v3-5e0b9013e07c4c568a056950e2aa68e1">打开实际仿真 ↗</a>
+</div>
+</div>
+</article><article>
+<header>
+<span>05 / uncertain</span>
+<h2>不确定</h2>
+<b>保持初始场景</b>
+</header>
+<a href="05-uncertain.jpg">
+<img src="05-uncertain.jpg" alt="不确定输入的最终场景">
+</a>
+<div class="body">
+<div class="params">
+<strong>65<small>%</small>
+</strong>
+<strong>4000<small>K</small>
+</strong>
+<code>#EDC58C</code>
+</div>
+<p>情绪信息不足，保持当前环境。</p>
+<p class="meta">local_policy · bm25 · hold</p>
+<div class="links">
+<a href="05-uncertain.json">完整输入与输出 JSON</a>
+<a href="/?session=v3-bf1ba6a645264cdc9cfe2776b0138646">打开实际仿真 ↗</a>
+</div>
+</div>
+</article></div>
+<footer>截图来自实际 Three.js 渲染与对应参数栏。情绪输入为模拟数据；未把演示执行当作用户喜好。个人记忆闭环另用独立验证用户测试。</footer>
+</main>
+</html>

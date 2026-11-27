@@ -1,0 +1,188 @@
+{
+  "case": 4,
+  "label": "中性",
+  "name": "neutral",
+  "input": {
+    "activity_level": "low",
+    "confidence": 0.76,
+    "emotion": "neutral",
+    "request_id": "a4927e16-08bd-453c-9f62-c83174e0ba95",
+    "sources": [
+      "face",
+      "pose"
+    ],
+    "status": "estimated"
+  },
+  "mock_input": true,
+  "initial_light": {
+    "brightness": 65,
+    "temperature": 4000,
+    "color": "#EDC58C"
+  },
+  "goal": "adaptive",
+  "room": "living",
+  "time_period": "evening",
+  "user_id": "output_neutral",
+  "session_id": "v3-5e0b9013e07c4c568a056950e2aa68e1",
+  "decision": "ask",
+  "reason": "这次希望放松、专注还是交流？请选择目标。",
+  "final_light": {
+    "brightness": 65,
+    "color": "#EDC58C",
+    "temperature": 4000
+  },
+  "engine": "local_policy",
+  "retrieval_mode": "bm25",
+  "execution": "unchanged",
+  "transition_ms": 0,
+  "screenshot": "04-neutral.jpg",
+  "agent_result": {
+    "candidates": [],
+    "created_at": "2026-11-24T08:35:46.054931+00:00",
+    "decision": "ask",
+    "decision_id": "decision_b88f4708de904749b52eb31dbbb35dd2",
+    "duration": 4,
+    "engine": "local_policy",
+    "memory_ids": [],
+    "reason": "这次希望放松、专注还是交流？请选择目标。",
+    "request_id": "a3ee09c8-cc87-4ac4-b6de-8b45ff13c17c",
+    "retrieval_mode": "bm25",
+    "retrieved": [
+      {
+        "delta": {
+          "brightness": 5,
+          "temperature": -200
+        },
+        "evidence_type": "design_hypothesis",
+        "goal": "social",
+        "id": "strategy-social",
+        "kind": "knowledge",
+        "retrieval_score": 1.0,
+        "source": "Luma 原型 social 策略，缩小为渐进调整",
+        "text": "social 交流 happy 开心。可尝试略亮、稍暖的光，优先用户当前需求。这是项目设计假设。",
+        "title": "交流时的暖亮光尝试"
+      },
+      {
+        "delta": {
+          "brightness": 10,
+          "temperature": 300
+        },
+        "evidence_type": "design_hypothesis",
+        "goal": "focus",
+        "id": "strategy-focus",
+        "kind": "knowledge",
+        "retrieval_score": 0.987,
+        "source": "Luma 原型 focus 策略，缩小为渐进调整",
+        "text": "focus 专注 工作 学习。可先尝试略亮、中性白光，按用户反馈修正。这是项目设计假设。",
+        "title": "专注时的亮度尝试"
+      }
+    ],
+    "scope": {
+      "goal": "adaptive",
+      "room": "living",
+      "time_period": "evening"
+    },
+    "target": null,
+    "trace": [
+      "validate_input",
+      "retrieve_context",
+      "generate_candidates",
+      "select_proposal",
+      "validate_proposal"
+    ],
+    "warnings": []
+  },
+  "events": [
+    {
+      "event": "context",
+      "payload": {
+        "goal": "adaptive",
+        "room": "living",
+        "time_period": "evening"
+      },
+      "revision": 1,
+      "server_time_ms": 1795509346047
+    },
+    {
+      "event": "perception",
+      "payload": {
+        "goal": "adaptive",
+        "perception": {
+          "activity_level": "low",
+          "confidence": 0.76,
+          "emotion": "neutral",
+          "request_id": "a4927e16-08bd-453c-9f62-c83174e0ba95",
+          "sources": [
+            "face",
+            "pose"
+          ],
+          "status": "estimated"
+        },
+        "request_id": "a3ee09c8-cc87-4ac4-b6de-8b45ff13c17c"
+      },
+      "revision": 2,
+      "server_time_ms": 1795509346052
+    },
+    {
+      "event": "agent_result",
+      "payload": {
+        "candidates": [],
+        "created_at": "2026-11-24T08:35:46.054931+00:00",
+        "decision": "ask",
+        "decision_id": "decision_b88f4708de904749b52eb31dbbb35dd2",
+        "duration": 4,
+        "engine": "local_policy",
+        "memory_ids": [],
+        "reason": "这次希望放松、专注还是交流？请选择目标。",
+        "request_id": "a3ee09c8-cc87-4ac4-b6de-8b45ff13c17c",
+        "retrieval_mode": "bm25",
+        "retrieved": [
+          {
+            "delta": {
+              "brightness": 5,
+              "temperature": -200
+            },
+            "evidence_type": "design_hypothesis",
+            "goal": "social",
+            "id": "strategy-social",
+            "kind": "knowledge",
+            "retrieval_score": 1.0,
+            "source": "Luma 原型 social 策略，缩小为渐进调整",
+            "text": "social 交流 happy 开心。可尝试略亮、稍暖的光，优先用户当前需求。这是项目设计假设。",
+            "title": "交流时的暖亮光尝试"
+          },
+          {
+            "delta": {
+              "brightness": 10,
+              "temperature": 300
+            },
+            "evidence_type": "design_hypothesis",
+            "goal": "focus",
+            "id": "strategy-focus",
+            "kind": "knowledge",
+            "retrieval_score": 0.987,
+            "source": "Luma 原型 focus 策略，缩小为渐进调整",
+            "text": "focus 专注 工作 学习。可先尝试略亮、中性白光，按用户反馈修正。这是项目设计假设。",
+            "title": "专注时的亮度尝试"
+          }
+        ],
+        "scope": {
+          "goal": "adaptive",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "target": null,
+        "trace": [
+          "validate_input",
+          "retrieve_context",
+          "generate_candidates",
+          "select_proposal",
+          "validate_proposal"
+        ],
+        "warnings": []
+      },
+      "revision": 3,
+      "server_time_ms": 1795509346055
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.conda/
+.conda-pkgs/
+models/
+*.py[cod]
+__pycache__/
+
+.venv/
+.ffmpeg/
+.runtime/

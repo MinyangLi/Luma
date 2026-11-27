@@ -1,0 +1,720 @@
+{
+  "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a",
+  "documents": [
+    {
+      "before_light": {
+        "brightness": 55,
+        "color": "#EDC58C",
+        "temperature": 3700
+      },
+      "command_id": "26eeb13c-6fda-4ef6-8fdb-6ad52c6a8be6",
+      "comment": "v3 用户评分",
+      "created_at": "2026-11-24T08:38:46.863011+00:00",
+      "decision_id": "decision_bb66a0d7ac8b4da4bd6a052433b812a8",
+      "final_light": {
+        "brightness": 65,
+        "color": "#EDC58C",
+        "temperature": 3700
+      },
+      "id": "episode_9b8d8656f8a14b06af049b90aa3184fa",
+      "kind": "episode",
+      "outcome": "retained",
+      "perception": {
+        "activity_level": "low",
+        "confidence": null,
+        "emotion": "sad",
+        "request_id": "d70a1f43-6c85-42e9-a217-90f5b38ce462",
+        "sources": [
+          "transcript",
+          "pose"
+        ],
+        "status": "user_reported"
+      },
+      "proposed_light": {
+        "brightness": 65,
+        "color": "#EDC58C",
+        "temperature": 3700
+      },
+      "rating": 5,
+      "render_context": {},
+      "scope": {
+        "goal": "relax",
+        "room": "living",
+        "time_period": "evening"
+      },
+      "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a",
+      "source": "v3_feedback",
+      "text": "{\"final_light\": {\"brightness\": 65, \"color\": \"#EDC58C\", \"temperature\": 3700}, \"outcome\": \"retained\", \"perception\": {\"activity_level\": \"low\", \"confidence\": null, \"emotion\": \"sad\", \"request_id\": \"d70a1f43-6c85-42e9-a217-90f5b38ce462\", \"sources\": [\"transcript\", \"pose\"], \"status\": \"user_reported\"}, \"proposed_light\": {\"brightness\": 65, \"color\": \"#EDC58C\", \"temperature\": 3700}, \"rating\": 5, \"scope\": {\"goal\": \"relax\", \"room\": \"living\", \"time_period\": \"evening\"}}",
+      "updated_at": "2026-11-24T08:38:46.863044+00:00",
+      "user_id": "memory_verification"
+    },
+    {
+      "counterexample_ids": [],
+      "created_at": "2026-11-24T08:38:46.879143+00:00",
+      "evidence_ids": [
+        "episode_9b8d8656f8a14b06af049b90aa3184fa"
+      ],
+      "evidence_level": "observed",
+      "id": "pref_9df4b8a27c034fa39b6cf45b066cf6ea",
+      "kind": "preference",
+      "preferred_light": {
+        "brightness": 65,
+        "color": "#EDC58C",
+        "temperature": 3700
+      },
+      "reflection_engine": "llm_annotation",
+      "reflection_evidence_ids": [
+        "episode_9b8d8656f8a14b06af049b90aa3184fa"
+      ],
+      "reflection_note": "在晚间客厅、目标放松的场景中，用户对最终保留的灯光设置给出5分评价：亮度65、色温3700K、颜色#EDC58C；感知记录为用户自述情绪低落、活动水平低。该证据支持在此具体场景下保留该设置，但仅来自单条反馈，不能推断其他场景或参数偏好。",
+      "scope": {
+        "goal": "relax",
+        "room": "living",
+        "time_period": "evening"
+      },
+      "status": "active",
+      "text": "在此目标、房间和时段，用户明确保留了 1 次灯光；典型选择为 65%、3700 K。",
+      "user_id": "memory_verification",
+      "version": 1
+    }
+  ],
+  "next_decision": {
+    "candidates": [
+      {
+        "evidence_ids": [
+          "pref_9df4b8a27c034fa39b6cf45b066cf6ea"
+        ],
+        "id": "personal-preference",
+        "target": {
+          "brightness": 65,
+          "color": "#EDC58C",
+          "temperature": 3700
+        }
+      },
+      {
+        "evidence_ids": [
+          "strategy-relax"
+        ],
+        "id": "small-step",
+        "target": {
+          "brightness": 55,
+          "color": "#EDC58C",
+          "temperature": 3400
+        }
+      },
+      {
+        "evidence_ids": [
+          "strategy-relax"
+        ],
+        "id": "temperature-only",
+        "target": {
+          "brightness": 65,
+          "color": "#EDC58C",
+          "temperature": 3400
+        }
+      }
+    ],
+    "created_at": "2026-11-24T08:40:16.680932+00:00",
+    "decision": "propose",
+    "decision_id": "decision_5ee700e8699e4060a30d19f8026bce32",
+    "duration": 4,
+    "engine": "llm",
+    "memory_ids": [
+      "pref_9df4b8a27c034fa39b6cf45b066cf6ea",
+      "episode_9b8d8656f8a14b06af049b90aa3184fa"
+    ],
+    "reason": "当前场景为晚间客厅放松，且该范围内的明确偏好方案已被用户保留并评分5分，因此优先沿用65%、3700K、#EDC58C。",
+    "request_id": "e5f522b4-efb7-43fb-a852-cf01d5e52346",
+    "retrieval_mode": "bm25",
+    "retrieved": [
+      {
+        "delta": {
+          "brightness": -10,
+          "temperature": -300
+        },
+        "evidence_type": "design_hypothesis",
+        "goal": "relax",
+        "id": "strategy-relax",
+        "kind": "knowledge",
+        "retrieval_score": 2.203,
+        "source": "Luma 原型 rest/soothe 策略，缩小为渐进调整",
+        "text": "relax 放松 休息 sad fear angry disgust。可先尝试稍暖、略暗的光，用户偏好和明确目标优先。这是项目设计假设。",
+        "title": "放松时的小幅暖光尝试"
+      },
+      {
+        "delta": {
+          "brightness": 5,
+          "temperature": -200
+        },
+        "evidence_type": "design_hypothesis",
+        "goal": "social",
+        "id": "strategy-social",
+        "kind": "knowledge",
+        "retrieval_score": 0.021,
+        "source": "Luma 原型 social 策略，缩小为渐进调整",
+        "text": "social 交流 happy 开心。可尝试略亮、稍暖的光，优先用户当前需求。这是项目设计假设。",
+        "title": "交流时的暖亮光尝试"
+      },
+      {
+        "counterexample_ids": [],
+        "created_at": "2026-11-24T08:38:46.879143+00:00",
+        "evidence_ids": [
+          "episode_9b8d8656f8a14b06af049b90aa3184fa"
+        ],
+        "evidence_level": "observed",
+        "id": "pref_9df4b8a27c034fa39b6cf45b066cf6ea",
+        "kind": "preference",
+        "preferred_light": {
+          "brightness": 65,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "reflection_engine": "llm_annotation",
+        "reflection_evidence_ids": [
+          "episode_9b8d8656f8a14b06af049b90aa3184fa"
+        ],
+        "reflection_note": "在晚间客厅、目标放松的场景中，用户对最终保留的灯光设置给出5分评价：亮度65、色温3700K、颜色#EDC58C；感知记录为用户自述情绪低落、活动水平低。该证据支持在此具体场景下保留该设置，但仅来自单条反馈，不能推断其他场景或参数偏好。",
+        "retrieval_score": 4.517,
+        "scope": {
+          "goal": "relax",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "status": "active",
+        "text": "在此目标、房间和时段，用户明确保留了 1 次灯光；典型选择为 65%、3700 K。",
+        "user_id": "memory_verification",
+        "version": 1
+      },
+      {
+        "before_light": {
+          "brightness": 55,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "command_id": "26eeb13c-6fda-4ef6-8fdb-6ad52c6a8be6",
+        "comment": "v3 用户评分",
+        "created_at": "2026-11-24T08:38:46.863011+00:00",
+        "decision_id": "decision_bb66a0d7ac8b4da4bd6a052433b812a8",
+        "final_light": {
+          "brightness": 65,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "id": "episode_9b8d8656f8a14b06af049b90aa3184fa",
+        "kind": "episode",
+        "outcome": "retained",
+        "perception": {
+          "activity_level": "low",
+          "confidence": null,
+          "emotion": "sad",
+          "request_id": "d70a1f43-6c85-42e9-a217-90f5b38ce462",
+          "sources": [
+            "transcript",
+            "pose"
+          ],
+          "status": "user_reported"
+        },
+        "proposed_light": {
+          "brightness": 65,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "rating": 5,
+        "render_context": {},
+        "retrieval_score": 5.0,
+        "scope": {
+          "goal": "relax",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a",
+        "source": "v3_feedback",
+        "text": "{\"final_light\": {\"brightness\": 65, \"color\": \"#EDC58C\", \"temperature\": 3700}, \"outcome\": \"retained\", \"perception\": {\"activity_level\": \"low\", \"confidence\": null, \"emotion\": \"sad\", \"request_id\": \"d70a1f43-6c85-42e9-a217-90f5b38ce462\", \"sources\": [\"transcript\", \"pose\"], \"status\": \"user_reported\"}, \"proposed_light\": {\"brightness\": 65, \"color\": \"#EDC58C\", \"temperature\": 3700}, \"rating\": 5, \"scope\": {\"goal\": \"relax\", \"room\": \"living\", \"time_period\": \"evening\"}}",
+        "updated_at": "2026-11-24T08:38:46.863044+00:00",
+        "user_id": "memory_verification"
+      }
+    ],
+    "scope": {
+      "goal": "relax",
+      "room": "living",
+      "time_period": "evening"
+    },
+    "target": {
+      "brightness": 65,
+      "color": "#EDC58C",
+      "temperature": 3700
+    },
+    "trace": [
+      "validate_input",
+      "retrieve_context",
+      "generate_candidates",
+      "select_proposal",
+      "validate_proposal"
+    ],
+    "warnings": []
+  },
+  "events": [
+    {
+      "event": "context",
+      "payload": {
+        "goal": "adaptive",
+        "room": "living",
+        "time_period": "evening"
+      },
+      "revision": 1,
+      "server_time_ms": 1795509386447
+    },
+    {
+      "event": "perception",
+      "payload": {
+        "goal": "adaptive",
+        "perception": {
+          "activity_level": "low",
+          "confidence": null,
+          "emotion": "sad",
+          "request_id": "d70a1f43-6c85-42e9-a217-90f5b38ce462",
+          "sources": [
+            "transcript",
+            "pose"
+          ],
+          "status": "user_reported"
+        },
+        "request_id": "3810d722-1a33-44e8-b645-b815a19e74bf"
+      },
+      "revision": 2,
+      "server_time_ms": 1795509386450
+    },
+    {
+      "event": "agent_result",
+      "payload": {
+        "candidates": [
+          {
+            "evidence_ids": [
+              "strategy-relax"
+            ],
+            "id": "small-step",
+            "target": {
+              "brightness": 55,
+              "color": "#EDC58C",
+              "temperature": 3700
+            }
+          },
+          {
+            "evidence_ids": [
+              "strategy-relax"
+            ],
+            "id": "temperature-only",
+            "target": {
+              "brightness": 65,
+              "color": "#EDC58C",
+              "temperature": 3700
+            }
+          }
+        ],
+        "created_at": "2026-11-24T08:36:28.615305+00:00",
+        "decision": "propose",
+        "decision_id": "decision_bb66a0d7ac8b4da4bd6a052433b812a8",
+        "duration": 4,
+        "engine": "llm",
+        "memory_ids": [
+          "strategy-relax"
+        ],
+        "reason": "当前为晚间放松场景，情绪偏低落；小幅调暗并调暖更符合放松策略，且调整渐进、不突兀。",
+        "request_id": "3810d722-1a33-44e8-b645-b815a19e74bf",
+        "retrieval_mode": "bm25",
+        "retrieved": [
+          {
+            "delta": {
+              "brightness": -10,
+              "temperature": -300
+            },
+            "evidence_type": "design_hypothesis",
+            "goal": "relax",
+            "id": "strategy-relax",
+            "kind": "knowledge",
+            "retrieval_score": 3.0,
+            "source": "Luma 原型 rest/soothe 策略，缩小为渐进调整",
+            "text": "relax 放松 休息 sad fear angry disgust。可先尝试稍暖、略暗的光，用户偏好和明确目标优先。这是项目设计假设。",
+            "title": "放松时的小幅暖光尝试"
+          },
+          {
+            "delta": {
+              "brightness": 5,
+              "temperature": -200
+            },
+            "evidence_type": "design_hypothesis",
+            "goal": "social",
+            "id": "strategy-social",
+            "kind": "knowledge",
+            "retrieval_score": 0.11,
+            "source": "Luma 原型 social 策略，缩小为渐进调整",
+            "text": "social 交流 happy 开心。可尝试略亮、稍暖的光，优先用户当前需求。这是项目设计假设。",
+            "title": "交流时的暖亮光尝试"
+          }
+        ],
+        "scope": {
+          "goal": "relax",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "target": {
+          "brightness": 55,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "trace": [
+          "validate_input",
+          "retrieve_context",
+          "generate_candidates",
+          "select_proposal",
+          "validate_proposal"
+        ],
+        "warnings": []
+      },
+      "revision": 3,
+      "server_time_ms": 1795509388615
+    },
+    {
+      "event": "confirm",
+      "payload": {
+        "action": "confirm",
+        "expected_revision": 3,
+        "proposal_id": "decision_bb66a0d7ac8b4da4bd6a052433b812a8",
+        "request_id": "0e541173-c021-42a7-ad2c-529d1b91d941",
+        "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a"
+      },
+      "revision": 4,
+      "server_time_ms": 1795509465461
+    },
+    {
+      "event": "ack",
+      "payload": {
+        "actual_light": {
+          "brightness": 55,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "command_id": "43902d5f-5d03-42fc-8068-4bdca5219adb",
+        "request_id": "fcd6378d-5e05-4965-a313-891c60da6e9e",
+        "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a",
+        "status": "applied"
+      },
+      "revision": 5,
+      "server_time_ms": 1795509469512
+    },
+    {
+      "event": "manual",
+      "payload": {
+        "action": "manual",
+        "expected_revision": 5,
+        "light": {
+          "brightness": 65,
+          "color": "#edc58c",
+          "temperature": 3700
+        },
+        "request_id": "6daa1c80-fabe-47cc-85ab-c21ebac8143e",
+        "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a"
+      },
+      "revision": 6,
+      "server_time_ms": 1795509505948
+    },
+    {
+      "event": "ack",
+      "payload": {
+        "actual_light": {
+          "brightness": 65,
+          "color": "#edc58c",
+          "temperature": 3700
+        },
+        "command_id": "26eeb13c-6fda-4ef6-8fdb-6ad52c6a8be6",
+        "request_id": "8127e7ce-eb14-49c0-b2a0-44bafac9570f",
+        "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a",
+        "status": "applied"
+      },
+      "revision": 7,
+      "server_time_ms": 1795509505961
+    },
+    {
+      "event": "feedback",
+      "payload": {
+        "command_id": "26eeb13c-6fda-4ef6-8fdb-6ad52c6a8be6",
+        "rating": 5,
+        "request_id": "74ad76ce-51b7-4e02-9b27-25c29e18fe37",
+        "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a"
+      },
+      "revision": 8,
+      "server_time_ms": 1795509526836
+    },
+    {
+      "event": "memory_update",
+      "payload": {
+        "job_id": "26eeb13c-6fda-4ef6-8fdb-6ad52c6a8be6",
+        "result": {
+          "episode_id": "episode_9b8d8656f8a14b06af049b90aa3184fa",
+          "memory_updated": true,
+          "preference": {
+            "counterexample_ids": [],
+            "created_at": "2026-11-24T08:38:46.879143+00:00",
+            "evidence_ids": [
+              "episode_9b8d8656f8a14b06af049b90aa3184fa"
+            ],
+            "evidence_level": "observed",
+            "id": "pref_9df4b8a27c034fa39b6cf45b066cf6ea",
+            "kind": "preference",
+            "preferred_light": {
+              "brightness": 65,
+              "color": "#EDC58C",
+              "temperature": 3700
+            },
+            "reflection_engine": "llm_annotation",
+            "reflection_evidence_ids": [
+              "episode_9b8d8656f8a14b06af049b90aa3184fa"
+            ],
+            "reflection_note": "在晚间客厅、目标放松的场景中，用户对最终保留的灯光设置给出5分评价：亮度65、色温3700K、颜色#EDC58C；感知记录为用户自述情绪低落、活动水平低。该证据支持在此具体场景下保留该设置，但仅来自单条反馈，不能推断其他场景或参数偏好。",
+            "scope": {
+              "goal": "relax",
+              "room": "living",
+              "time_period": "evening"
+            },
+            "status": "active",
+            "text": "在此目标、房间和时段，用户明确保留了 1 次灯光；典型选择为 65%、3700 K。",
+            "user_id": "memory_verification",
+            "version": 1
+          }
+        },
+        "status": "saved"
+      },
+      "revision": 9,
+      "server_time_ms": 1795509529432
+    },
+    {
+      "event": "resume",
+      "payload": {
+        "action": "resume",
+        "expected_revision": 9,
+        "request_id": "2460cded-6a2b-4f62-adec-5b717037dd73",
+        "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a"
+      },
+      "revision": 10,
+      "server_time_ms": 1795509603578
+    },
+    {
+      "event": "context",
+      "payload": {
+        "goal": "adaptive",
+        "room": "living",
+        "time_period": "evening"
+      },
+      "revision": 11,
+      "server_time_ms": 1795509614961
+    },
+    {
+      "event": "perception",
+      "payload": {
+        "goal": "adaptive",
+        "perception": {
+          "activity_level": "low",
+          "confidence": null,
+          "emotion": "sad",
+          "request_id": "d70a1f43-6c85-42e9-a217-90f5b38ce462",
+          "sources": [
+            "transcript",
+            "pose"
+          ],
+          "status": "user_reported"
+        },
+        "request_id": "e5f522b4-efb7-43fb-a852-cf01d5e52346"
+      },
+      "revision": 12,
+      "server_time_ms": 1795509614964
+    },
+    {
+      "event": "agent_result",
+      "payload": {
+        "candidates": [
+          {
+            "evidence_ids": [
+              "pref_9df4b8a27c034fa39b6cf45b066cf6ea"
+            ],
+            "id": "personal-preference",
+            "target": {
+              "brightness": 65,
+              "color": "#EDC58C",
+              "temperature": 3700
+            }
+          },
+          {
+            "evidence_ids": [
+              "strategy-relax"
+            ],
+            "id": "small-step",
+            "target": {
+              "brightness": 55,
+              "color": "#EDC58C",
+              "temperature": 3400
+            }
+          },
+          {
+            "evidence_ids": [
+              "strategy-relax"
+            ],
+            "id": "temperature-only",
+            "target": {
+              "brightness": 65,
+              "color": "#EDC58C",
+              "temperature": 3400
+            }
+          }
+        ],
+        "created_at": "2026-11-24T08:40:16.680932+00:00",
+        "decision": "propose",
+        "decision_id": "decision_5ee700e8699e4060a30d19f8026bce32",
+        "duration": 4,
+        "engine": "llm",
+        "memory_ids": [
+          "pref_9df4b8a27c034fa39b6cf45b066cf6ea",
+          "episode_9b8d8656f8a14b06af049b90aa3184fa"
+        ],
+        "reason": "当前场景为晚间客厅放松，且该范围内的明确偏好方案已被用户保留并评分5分，因此优先沿用65%、3700K、#EDC58C。",
+        "request_id": "e5f522b4-efb7-43fb-a852-cf01d5e52346",
+        "retrieval_mode": "bm25",
+        "retrieved": [
+          {
+            "delta": {
+              "brightness": -10,
+              "temperature": -300
+            },
+            "evidence_type": "design_hypothesis",
+            "goal": "relax",
+            "id": "strategy-relax",
+            "kind": "knowledge",
+            "retrieval_score": 2.203,
+            "source": "Luma 原型 rest/soothe 策略，缩小为渐进调整",
+            "text": "relax 放松 休息 sad fear angry disgust。可先尝试稍暖、略暗的光，用户偏好和明确目标优先。这是项目设计假设。",
+            "title": "放松时的小幅暖光尝试"
+          },
+          {
+            "delta": {
+              "brightness": 5,
+              "temperature": -200
+            },
+            "evidence_type": "design_hypothesis",
+            "goal": "social",
+            "id": "strategy-social",
+            "kind": "knowledge",
+            "retrieval_score": 0.021,
+            "source": "Luma 原型 social 策略，缩小为渐进调整",
+            "text": "social 交流 happy 开心。可尝试略亮、稍暖的光，优先用户当前需求。这是项目设计假设。",
+            "title": "交流时的暖亮光尝试"
+          },
+          {
+            "counterexample_ids": [],
+            "created_at": "2026-11-24T08:38:46.879143+00:00",
+            "evidence_ids": [
+              "episode_9b8d8656f8a14b06af049b90aa3184fa"
+            ],
+            "evidence_level": "observed",
+            "id": "pref_9df4b8a27c034fa39b6cf45b066cf6ea",
+            "kind": "preference",
+            "preferred_light": {
+              "brightness": 65,
+              "color": "#EDC58C",
+              "temperature": 3700
+            },
+            "reflection_engine": "llm_annotation",
+            "reflection_evidence_ids": [
+              "episode_9b8d8656f8a14b06af049b90aa3184fa"
+            ],
+            "reflection_note": "在晚间客厅、目标放松的场景中，用户对最终保留的灯光设置给出5分评价：亮度65、色温3700K、颜色#EDC58C；感知记录为用户自述情绪低落、活动水平低。该证据支持在此具体场景下保留该设置，但仅来自单条反馈，不能推断其他场景或参数偏好。",
+            "retrieval_score": 4.517,
+            "scope": {
+              "goal": "relax",
+              "room": "living",
+              "time_period": "evening"
+            },
+            "status": "active",
+            "text": "在此目标、房间和时段，用户明确保留了 1 次灯光；典型选择为 65%、3700 K。",
+            "user_id": "memory_verification",
+            "version": 1
+          },
+          {
+            "before_light": {
+              "brightness": 55,
+              "color": "#EDC58C",
+              "temperature": 3700
+            },
+            "command_id": "26eeb13c-6fda-4ef6-8fdb-6ad52c6a8be6",
+            "comment": "v3 用户评分",
+            "created_at": "2026-11-24T08:38:46.863011+00:00",
+            "decision_id": "decision_bb66a0d7ac8b4da4bd6a052433b812a8",
+            "final_light": {
+              "brightness": 65,
+              "color": "#EDC58C",
+              "temperature": 3700
+            },
+            "id": "episode_9b8d8656f8a14b06af049b90aa3184fa",
+            "kind": "episode",
+            "outcome": "retained",
+            "perception": {
+              "activity_level": "low",
+              "confidence": null,
+              "emotion": "sad",
+              "request_id": "d70a1f43-6c85-42e9-a217-90f5b38ce462",
+              "sources": [
+                "transcript",
+                "pose"
+              ],
+              "status": "user_reported"
+            },
+            "proposed_light": {
+              "brightness": 65,
+              "color": "#EDC58C",
+              "temperature": 3700
+            },
+            "rating": 5,
+            "render_context": {},
+            "retrieval_score": 5.0,
+            "scope": {
+              "goal": "relax",
+              "room": "living",
+              "time_period": "evening"
+            },
+            "session_id": "v3-0e576cafe45e48b1948ddd974d1e677a",
+            "source": "v3_feedback",
+            "text": "{\"final_light\": {\"brightness\": 65, \"color\": \"#EDC58C\", \"temperature\": 3700}, \"outcome\": \"retained\", \"perception\": {\"activity_level\": \"low\", \"confidence\": null, \"emotion\": \"sad\", \"request_id\": \"d70a1f43-6c85-42e9-a217-90f5b38ce462\", \"sources\": [\"transcript\", \"pose\"], \"status\": \"user_reported\"}, \"proposed_light\": {\"brightness\": 65, \"color\": \"#EDC58C\", \"temperature\": 3700}, \"rating\": 5, \"scope\": {\"goal\": \"relax\", \"room\": \"living\", \"time_period\": \"evening\"}}",
+            "updated_at": "2026-11-24T08:38:46.863044+00:00",
+            "user_id": "memory_verification"
+          }
+        ],
+        "scope": {
+          "goal": "relax",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "target": {
+          "brightness": 65,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "trace": [
+          "validate_input",
+          "retrieve_context",
+          "generate_candidates",
+          "select_proposal",
+          "validate_proposal"
+        ],
+        "warnings": []
+      },
+      "revision": 13,
+      "server_time_ms": 1795509616681
+    },
+    {
+      "event": "proposal_expired",
+      "payload": {
+        "proposal_id": "decision_5ee700e8699e4060a30d19f8026bce32"
+      },
+      "revision": 14,
+      "server_time_ms": 1795509736735
+    }
+  ]
+}

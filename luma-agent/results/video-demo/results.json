@@ -1,0 +1,1290 @@
+{
+  "description": "RAVDESS video -> local A -> Qwen with nine rendered references -> verified scene.",
+  "reference": {
+    "brightness": 65,
+    "temperature": 4000,
+    "color": "#EDC58C"
+  },
+  "feedback_submitted": false,
+  "playback_transition_ms": 0,
+  "views": [
+    "overview",
+    "immersive"
+  ],
+  "cases": [
+    {
+      "case": {
+        "id": "happy",
+        "title": "开心",
+        "goal": "social",
+        "goal_label": "想庆祝，延续愉快",
+        "video": "01-01-03-02-01-01-01.mp4",
+        "instruction": "朋友马上来庆祝，我想延续愉快的心情，希望房间温暖、明快、有聚会的活力。希望能看出氛围的变化，请结合场景参考图决定参数。",
+        "user_id": "demo_video_v1_happy",
+        "presentation": {
+          "goal": "想庆祝，延续愉快",
+          "quote": "朋友马上来庆祝，我想延续愉快的心情，希望房间温暖、明快、有聚会的活力。希望能看出氛围的变化，请结合场景参考图决定参数。",
+          "mood": "活跃的聚会空间",
+          "note": "Agent 根据视频分析、用户目标和实际场景参考图生成本次参数。",
+          "accent": "#e6a076"
+        },
+        "perception": {
+          "activity_level": null,
+          "confidence": 0.9500542670488359,
+          "emotion": "happy",
+          "request_id": "6623aa08-9f90-4732-b0ff-e9dc9db51eba",
+          "sources": [
+            "face",
+            "voice"
+          ],
+          "status": "estimated"
+        }
+      },
+      "session_id": "v3-abf777a3e3ed43769f80488267e65b86",
+      "reference": {
+        "brightness": 65,
+        "temperature": 4000,
+        "color": "#EDC58C"
+      },
+      "actual_light": {
+        "brightness": 85,
+        "color": "#FF9A60",
+        "temperature": 3200
+      },
+      "applied_command": {
+        "command_id": "307d6fed-ae6c-4df5-940a-db95e5058a4f",
+        "created_at_ms": 1795607674765,
+        "origin": "confirmed",
+        "proposal_id": "decision_98e70ef6667f45d0ac27bdffa0fab057",
+        "status": "applied",
+        "target": {
+          "brightness": 85,
+          "color": "#FF9A60",
+          "temperature": 3200
+        },
+        "transition_ms": 4000
+      },
+      "render_context": {
+        "camera": {
+          "aspect": 1.6,
+          "fov": 36,
+          "position": [
+            10.099999999999998,
+            7.7,
+            12.299999999999999
+          ],
+          "target": [
+            0,
+            1,
+            -0.15
+          ]
+        },
+        "exposure": 1.05,
+        "renderer": "luma-v3-1",
+        "room": "living",
+        "zones": {
+          "accent": 1,
+          "ambient": 1,
+          "task": 1
+        }
+      },
+      "decision": {
+        "audit": {
+          "image_count": 9,
+          "model_input": {
+            "context": {
+              "current_light": {
+                "brightness": 65,
+                "color": "#EDC58C",
+                "temperature": 4000
+              },
+              "instruction": "朋友马上来庆祝，我想延续愉快的心情，希望房间温暖、明快、有聚会的活力。希望能看出氛围的变化，请结合场景参考图决定参数。",
+              "perception": {
+                "activity_level": null,
+                "confidence": 0.9500542670488359,
+                "emotion": "happy",
+                "request_id": "6623aa08-9f90-4732-b0ff-e9dc9db51eba",
+                "sources": [
+                  "face",
+                  "voice"
+                ],
+                "status": "estimated"
+              },
+              "request_id": "5bfef9d9-4971-4a1e-a102-72abfbc8ccad",
+              "scene_reference_id": "scene_7f46def7d7b6442daa1e48e46ba40886",
+              "scope": {
+                "goal": "social",
+                "room": "living",
+                "time_period": "evening"
+              },
+              "user_id": "demo_video_v1_happy"
+            },
+            "feedback_scale": {
+              "comparable_positive_count": 0,
+              "evidence_level": "none",
+              "learned_ranges": {
+                "brightness": {
+                  "final": null,
+                  "net_change": null,
+                  "user_correction": null
+                },
+                "temperature": {
+                  "final": null,
+                  "net_change": null,
+                  "user_correction": null
+                }
+              },
+              "observations": [],
+              "rule": "同一上下文的实际评分与修正优先；范围是证据而非硬边界；中性3分不进入正向统计。",
+              "sample_count": 0,
+              "scope": {
+                "goal": "social",
+                "room": "living",
+                "time_period": "evening"
+              }
+            },
+            "mandatory_constraints": {
+              "brightness": {
+                "max": 100,
+                "min": 10
+              },
+              "temperature": {
+                "max": 6500,
+                "min": 2200
+              }
+            },
+            "parameter_contract": {
+              "baseline": {
+                "brightness": 65,
+                "color": "#EDC58C",
+                "temperature": 4000
+              },
+              "brightness": {
+                "meaning": "值越高，全局与主灯越亮；最终观感受相机曝光、材质、分区强度影响，必须对照参考图。",
+                "range": [
+                  10,
+                  100
+                ],
+                "renderer_mapping": "b=value/100; main=(2+24*b)*ambient; task=(3+27*b)*task; sun=0.12+1.45*b",
+                "unit": "renderer percent (not lux)"
+              },
+              "color": {
+                "format": "#RRGGBB",
+                "meaning": "氛围灯、沙发反射光与少量墙面染色；不是把整个房间涂成此颜色。可自由选合法RGB。"
+              },
+              "reference_policy": "参考图是标尺，不是候选方案；输出可以处在参考值之间。三项参数可以独立决定。",
+              "temperature": {
+                "meaning": "2200偏暖黄，4000中性偏暖，6500偏冷白；改变主灯/阅读灯的颜色，不是亮度。",
+                "range": [
+                  2200,
+                  6500
+                ],
+                "step": 100,
+                "unit": "K"
+              },
+              "uncontrolled": "分区强度、布局、相机由render_context描述，本次模型只输出brightness/temperature/color。"
+            },
+            "personal_preferences": [],
+            "retrieved_data": [
+              {
+                "evidence_type": "renderer_contract",
+                "goal": "adaptive",
+                "id": "knowledge-calibration",
+                "kind": "knowledge",
+                "retrieval_score": 1.0,
+                "source": "Luma v3 参数标尺约定",
+                "text": "亮度、色温、氛围色需要通过当前渲染器的参考图理解。个人反馈优先于通用设计假设；参考图不是候选列表。"
+              },
+              {
+                "evidence_type": "interaction_contract",
+                "goal": "adaptive",
+                "id": "knowledge-personal-feedback",
+                "kind": "knowledge",
+                "retrieval_score": 0.374,
+                "source": "Luma 用户反馈约定",
+                "text": "同一用户实际评分、最终灯光和手动修正幅度是个性化依据。初次使用没有个人偏好证据；不能从情绪类别或模型自己的建议虚构喜好。"
+              }
+            ],
+            "scene_references": {
+              "frames": [
+                {
+                  "filename": "b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg",
+                  "id": "current",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg"
+                },
+                {
+                  "filename": "b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg",
+                  "id": "baseline",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg"
+                },
+                {
+                  "filename": "41a5620f394ec06090883266cb7452c50e14d5f5f0d80dd81567972100252259.jpg",
+                  "id": "brightness-10",
+                  "light": {
+                    "brightness": 10,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/41a5620f394ec06090883266cb7452c50e14d5f5f0d80dd81567972100252259.jpg"
+                },
+                {
+                  "filename": "ef40fbbb984114fcffe753e5aa0f2bbf11112986c92d55b8bd5ac19cd9a6fa1f.jpg",
+                  "id": "brightness-55",
+                  "light": {
+                    "brightness": 55,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/ef40fbbb984114fcffe753e5aa0f2bbf11112986c92d55b8bd5ac19cd9a6fa1f.jpg"
+                },
+                {
+                  "filename": "03c58c39aae1f9871ec2ba61ff1f1e04acca89e7f3377707bb09949cf2bdfe32.jpg",
+                  "id": "brightness-100",
+                  "light": {
+                    "brightness": 100,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/03c58c39aae1f9871ec2ba61ff1f1e04acca89e7f3377707bb09949cf2bdfe32.jpg"
+                },
+                {
+                  "filename": "6cce449190b8fbdf737a1b5e0de1e118b063a2060ddd5a2150e772a34b0e9174.jpg",
+                  "id": "temperature-2200",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 2200
+                  },
+                  "url": "/api/scene-images/6cce449190b8fbdf737a1b5e0de1e118b063a2060ddd5a2150e772a34b0e9174.jpg"
+                },
+                {
+                  "filename": "c605ffaa821591362a3c3070b6ac0582f52ffd6935cffcef3f74030e3c0bb9a5.jpg",
+                  "id": "temperature-6500",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 6500
+                  },
+                  "url": "/api/scene-images/c605ffaa821591362a3c3070b6ac0582f52ffd6935cffcef3f74030e3c0bb9a5.jpg"
+                },
+                {
+                  "filename": "10e43eace49b365957e19224e38de0d4daa0cb0ae77734e881fcf29194b44c5f.jpg",
+                  "id": "accent-warm",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#FF8855",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/10e43eace49b365957e19224e38de0d4daa0cb0ae77734e881fcf29194b44c5f.jpg"
+                },
+                {
+                  "filename": "4846eccf25357cf7cee1730460308ec20b9651e02f5f37f5d860d6be058d1ff3.jpg",
+                  "id": "accent-cool",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#6F9DFF",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/4846eccf25357cf7cee1730460308ec20b9651e02f5f37f5d860d6be058d1ff3.jpg"
+                }
+              ],
+              "id": "scene_7f46def7d7b6442daa1e48e46ba40886",
+              "render_context": {
+                "camera": {
+                  "aspect": 1.6,
+                  "fov": 36,
+                  "position": [
+                    10.099999999999998,
+                    7.7,
+                    12.299999999999999
+                  ],
+                  "target": [
+                    0,
+                    1,
+                    -0.15
+                  ]
+                },
+                "exposure": 1.05,
+                "renderer": "luma-v3-1",
+                "room": "living",
+                "zones": {
+                  "accent": 1,
+                  "ambient": 1,
+                  "task": 1
+                }
+              },
+              "session_id": "v3-abf777a3e3ed43769f80488267e65b86",
+              "user_id": "demo_video_v1_happy"
+            }
+          },
+          "system_prompt_file": "luma_agent/prompts/environment.txt",
+          "system_prompt_sha256": "0d0f7156b552d7e6d8b7958b352844eb60592c7982c3f571746cdd461a2e6edc"
+        },
+        "created_at": "2026-11-25T11:54:33.981019+00:00",
+        "decision": "propose",
+        "decision_id": "decision_98e70ef6667f45d0ac27bdffa0fab057",
+        "duration": 4,
+        "engine": "vision_llm",
+        "feedback_scale": {
+          "comparable_positive_count": 0,
+          "evidence_level": "none",
+          "learned_ranges": {
+            "brightness": {
+              "final": null,
+              "net_change": null,
+              "user_correction": null
+            },
+            "temperature": {
+              "final": null,
+              "net_change": null,
+              "user_correction": null
+            }
+          },
+          "observations": [],
+          "rule": "同一上下文的实际评分与修正优先；范围是证据而非硬边界；中性3分不进入正向统计。",
+          "sample_count": 0,
+          "scope": {
+            "goal": "social",
+            "room": "living",
+            "time_period": "evening"
+          }
+        },
+        "memory_ids": [
+          "knowledge-calibration",
+          "knowledge-personal-feedback"
+        ],
+        "model": "qwen4-max",
+        "model_output": {
+          "decision": "propose",
+          "evidence_ids": [
+            "knowledge-calibration",
+            "knowledge-personal-feedback"
+          ],
+          "reason": "朋友聚会想要温暖明快又有活力：对照brightness-100与current，85能明显提亮沙发和茶几聚会区又不至于像100那样发白；色温从4000降到3200（介于current与temperature-2200之间）增加暖意但不昏黄；氛围色比accent-warm的#FF8855稍柔和，用#FF9A60给书架与墙面添节庆暖光。若觉得偏亮或偏橙可随时调回。",
+          "scale_basis": "该用户在此上下文无任何评分或修正记录（sample_count=0），本次为初次可撤销试用；幅度依据参考图标尺：亮度+20取65与100之间、色温-800取4000与2200之间，以保证变化可见且不过冲。",
+          "target": {
+            "brightness": 85,
+            "color": "#FF9A60",
+            "temperature": 3200
+          },
+          "visual_reference_ids": [
+            "current",
+            "brightness-100",
+            "temperature-2200",
+            "accent-warm"
+          ]
+        },
+        "reason": "朋友聚会想要温暖明快又有活力：对照brightness-100与current，85能明显提亮沙发和茶几聚会区又不至于像100那样发白；色温从4000降到3200（介于current与temperature-2200之间）增加暖意但不昏黄；氛围色比accent-warm的#FF8855稍柔和，用#FF9A60给书架与墙面添节庆暖光。若觉得偏亮或偏橙可随时调回。",
+        "request_id": "5bfef9d9-4971-4a1e-a102-72abfbc8ccad",
+        "retrieval_mode": "bm25",
+        "retrieved": [
+          {
+            "evidence_type": "renderer_contract",
+            "goal": "adaptive",
+            "id": "knowledge-calibration",
+            "kind": "knowledge",
+            "retrieval_score": 1.0,
+            "source": "Luma v3 参数标尺约定",
+            "text": "亮度、色温、氛围色需要通过当前渲染器的参考图理解。个人反馈优先于通用设计假设；参考图不是候选列表。"
+          },
+          {
+            "evidence_type": "interaction_contract",
+            "goal": "adaptive",
+            "id": "knowledge-personal-feedback",
+            "kind": "knowledge",
+            "retrieval_score": 0.374,
+            "source": "Luma 用户反馈约定",
+            "text": "同一用户实际评分、最终灯光和手动修正幅度是个性化依据。初次使用没有个人偏好证据；不能从情绪类别或模型自己的建议虚构喜好。"
+          }
+        ],
+        "scale_basis": "该用户在此上下文无任何评分或修正记录（sample_count=0），本次为初次可撤销试用；幅度依据参考图标尺：亮度+20取65与100之间、色温-800取4000与2200之间，以保证变化可见且不过冲。",
+        "scope": {
+          "goal": "social",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "target": {
+          "brightness": 85,
+          "color": "#FF9A60",
+          "temperature": 3200
+        },
+        "trace": [
+          "validate_input",
+          "load_scene_images",
+          "retrieve_user_feedback",
+          "measure_personal_scale",
+          "vision_generate_parameters",
+          "validate_parameters"
+        ],
+        "visual_reference_ids": [
+          "current",
+          "brightness-100",
+          "temperature-2200",
+          "accent-warm"
+        ],
+        "warnings": []
+      },
+      "playback_transition_ms": 0
+    },
+    {
+      "case": {
+        "id": "sad",
+        "title": "悲伤",
+        "goal": "focus",
+        "goal_label": "想提振精神，继续阅读",
+        "video": "01-01-04-02-01-02-01.mp4",
+        "instruction": "我想提振精神，继续阅读和完成手头的事情。希望空间明亮清爽、偏冷白，帮助我进入清醒的工作氛围。请结合场景参考图决定参数。",
+        "user_id": "demo_video_v1_sad",
+        "presentation": {
+          "goal": "想提振精神，继续阅读",
+          "quote": "我想提振精神，继续阅读和完成手头的事情。希望空间明亮清爽、偏冷白，帮助我进入清醒的工作氛围。请结合场景参考图决定参数。",
+          "mood": "清晰的阅读空间",
+          "note": "Agent 根据视频分析、用户目标和实际场景参考图生成本次参数。",
+          "accent": "#a9c8e8"
+        },
+        "perception": {
+          "activity_level": null,
+          "confidence": 1,
+          "emotion": "sad",
+          "request_id": "f1ba33a3-b22c-4fdd-8501-6d0592cb9160",
+          "sources": [
+            "voice"
+          ],
+          "status": "estimated"
+        }
+      },
+      "session_id": "v3-d53b4d575fc14a5fa5a242a4a0a79982",
+      "reference": {
+        "brightness": 65,
+        "temperature": 4000,
+        "color": "#EDC58C"
+      },
+      "actual_light": {
+        "brightness": 85,
+        "color": "#A9C6E6",
+        "temperature": 5800
+      },
+      "applied_command": {
+        "command_id": "0af8a22b-9687-4f6c-8cc9-33e9dd3b26ad",
+        "created_at_ms": 1795607689469,
+        "origin": "confirmed",
+        "proposal_id": "decision_5215a0e47cd8494ba06448f677b2b691",
+        "status": "applied",
+        "target": {
+          "brightness": 85,
+          "color": "#A9C6E6",
+          "temperature": 5800
+        },
+        "transition_ms": 4000
+      },
+      "render_context": {
+        "camera": {
+          "aspect": 1.6,
+          "fov": 36,
+          "position": [
+            10.099999999999998,
+            7.7,
+            12.299999999999999
+          ],
+          "target": [
+            0,
+            1,
+            -0.15
+          ]
+        },
+        "exposure": 1.05,
+        "renderer": "luma-v3-1",
+        "room": "living",
+        "zones": {
+          "accent": 1,
+          "ambient": 1,
+          "task": 1
+        }
+      },
+      "decision": {
+        "audit": {
+          "image_count": 9,
+          "model_input": {
+            "context": {
+              "current_light": {
+                "brightness": 65,
+                "color": "#EDC58C",
+                "temperature": 4000
+              },
+              "instruction": "我想提振精神，继续阅读和完成手头的事情。希望空间明亮清爽、偏冷白，帮助我进入清醒的工作氛围。请结合场景参考图决定参数。",
+              "perception": {
+                "activity_level": null,
+                "confidence": 1,
+                "emotion": "sad",
+                "request_id": "f1ba33a3-b22c-4fdd-8501-6d0592cb9160",
+                "sources": [
+                  "voice"
+                ],
+                "status": "estimated"
+              },
+              "request_id": "708c4f62-2fdb-4716-befc-04cb96298762",
+              "scene_reference_id": "scene_237067619e8942e2a954a2e5b8141ab4",
+              "scope": {
+                "goal": "focus",
+                "room": "living",
+                "time_period": "evening"
+              },
+              "user_id": "demo_video_v1_sad"
+            },
+            "feedback_scale": {
+              "comparable_positive_count": 0,
+              "evidence_level": "none",
+              "learned_ranges": {
+                "brightness": {
+                  "final": null,
+                  "net_change": null,
+                  "user_correction": null
+                },
+                "temperature": {
+                  "final": null,
+                  "net_change": null,
+                  "user_correction": null
+                }
+              },
+              "observations": [],
+              "rule": "同一上下文的实际评分与修正优先；范围是证据而非硬边界；中性3分不进入正向统计。",
+              "sample_count": 0,
+              "scope": {
+                "goal": "focus",
+                "room": "living",
+                "time_period": "evening"
+              }
+            },
+            "mandatory_constraints": {
+              "brightness": {
+                "max": 100,
+                "min": 10
+              },
+              "temperature": {
+                "max": 6500,
+                "min": 2200
+              }
+            },
+            "parameter_contract": {
+              "baseline": {
+                "brightness": 65,
+                "color": "#EDC58C",
+                "temperature": 4000
+              },
+              "brightness": {
+                "meaning": "值越高，全局与主灯越亮；最终观感受相机曝光、材质、分区强度影响，必须对照参考图。",
+                "range": [
+                  10,
+                  100
+                ],
+                "renderer_mapping": "b=value/100; main=(2+24*b)*ambient; task=(3+27*b)*task; sun=0.12+1.45*b",
+                "unit": "renderer percent (not lux)"
+              },
+              "color": {
+                "format": "#RRGGBB",
+                "meaning": "氛围灯、沙发反射光与少量墙面染色；不是把整个房间涂成此颜色。可自由选合法RGB。"
+              },
+              "reference_policy": "参考图是标尺，不是候选方案；输出可以处在参考值之间。三项参数可以独立决定。",
+              "temperature": {
+                "meaning": "2200偏暖黄，4000中性偏暖，6500偏冷白；改变主灯/阅读灯的颜色，不是亮度。",
+                "range": [
+                  2200,
+                  6500
+                ],
+                "step": 100,
+                "unit": "K"
+              },
+              "uncontrolled": "分区强度、布局、相机由render_context描述，本次模型只输出brightness/temperature/color。"
+            },
+            "personal_preferences": [],
+            "retrieved_data": [
+              {
+                "evidence_type": "renderer_contract",
+                "goal": "adaptive",
+                "id": "knowledge-calibration",
+                "kind": "knowledge",
+                "retrieval_score": 1.0,
+                "source": "Luma v3 参数标尺约定",
+                "text": "亮度、色温、氛围色需要通过当前渲染器的参考图理解。个人反馈优先于通用设计假设；参考图不是候选列表。"
+              },
+              {
+                "evidence_type": "interaction_contract",
+                "goal": "adaptive",
+                "id": "knowledge-personal-feedback",
+                "kind": "knowledge",
+                "retrieval_score": 0.374,
+                "source": "Luma 用户反馈约定",
+                "text": "同一用户实际评分、最终灯光和手动修正幅度是个性化依据。初次使用没有个人偏好证据；不能从情绪类别或模型自己的建议虚构喜好。"
+              }
+            ],
+            "scene_references": {
+              "frames": [
+                {
+                  "filename": "b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg",
+                  "id": "current",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg"
+                },
+                {
+                  "filename": "b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg",
+                  "id": "baseline",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg"
+                },
+                {
+                  "filename": "41a5620f394ec06090883266cb7452c50e14d5f5f0d80dd81567972100252259.jpg",
+                  "id": "brightness-10",
+                  "light": {
+                    "brightness": 10,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/41a5620f394ec06090883266cb7452c50e14d5f5f0d80dd81567972100252259.jpg"
+                },
+                {
+                  "filename": "ef40fbbb984114fcffe753e5aa0f2bbf11112986c92d55b8bd5ac19cd9a6fa1f.jpg",
+                  "id": "brightness-55",
+                  "light": {
+                    "brightness": 55,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/ef40fbbb984114fcffe753e5aa0f2bbf11112986c92d55b8bd5ac19cd9a6fa1f.jpg"
+                },
+                {
+                  "filename": "03c58c39aae1f9871ec2ba61ff1f1e04acca89e7f3377707bb09949cf2bdfe32.jpg",
+                  "id": "brightness-100",
+                  "light": {
+                    "brightness": 100,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/03c58c39aae1f9871ec2ba61ff1f1e04acca89e7f3377707bb09949cf2bdfe32.jpg"
+                },
+                {
+                  "filename": "6cce449190b8fbdf737a1b5e0de1e118b063a2060ddd5a2150e772a34b0e9174.jpg",
+                  "id": "temperature-2200",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 2200
+                  },
+                  "url": "/api/scene-images/6cce449190b8fbdf737a1b5e0de1e118b063a2060ddd5a2150e772a34b0e9174.jpg"
+                },
+                {
+                  "filename": "c605ffaa821591362a3c3070b6ac0582f52ffd6935cffcef3f74030e3c0bb9a5.jpg",
+                  "id": "temperature-6500",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 6500
+                  },
+                  "url": "/api/scene-images/c605ffaa821591362a3c3070b6ac0582f52ffd6935cffcef3f74030e3c0bb9a5.jpg"
+                },
+                {
+                  "filename": "10e43eace49b365957e19224e38de0d4daa0cb0ae77734e881fcf29194b44c5f.jpg",
+                  "id": "accent-warm",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#FF8855",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/10e43eace49b365957e19224e38de0d4daa0cb0ae77734e881fcf29194b44c5f.jpg"
+                },
+                {
+                  "filename": "4846eccf25357cf7cee1730460308ec20b9651e02f5f37f5d860d6be058d1ff3.jpg",
+                  "id": "accent-cool",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#6F9DFF",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/4846eccf25357cf7cee1730460308ec20b9651e02f5f37f5d860d6be058d1ff3.jpg"
+                }
+              ],
+              "id": "scene_237067619e8942e2a954a2e5b8141ab4",
+              "render_context": {
+                "camera": {
+                  "aspect": 1.6,
+                  "fov": 36,
+                  "position": [
+                    10.099999999999998,
+                    7.7,
+                    12.299999999999999
+                  ],
+                  "target": [
+                    0,
+                    1,
+                    -0.15
+                  ]
+                },
+                "exposure": 1.05,
+                "renderer": "luma-v3-1",
+                "room": "living",
+                "zones": {
+                  "accent": 1,
+                  "ambient": 1,
+                  "task": 1
+                }
+              },
+              "session_id": "v3-d53b4d575fc14a5fa5a242a4a0a79982",
+              "user_id": "demo_video_v1_sad"
+            }
+          },
+          "system_prompt_file": "luma_agent/prompts/environment.txt",
+          "system_prompt_sha256": "0d0f7156b552d7e6d8b7958b352844eb60592c7982c3f571746cdd461a2e6edc"
+        },
+        "created_at": "2026-11-25T11:54:48.732075+00:00",
+        "decision": "propose",
+        "decision_id": "decision_5215a0e47cd8494ba06448f677b2b691",
+        "duration": 4,
+        "engine": "vision_llm",
+        "feedback_scale": {
+          "comparable_positive_count": 0,
+          "evidence_level": "none",
+          "learned_ranges": {
+            "brightness": {
+              "final": null,
+              "net_change": null,
+              "user_correction": null
+            },
+            "temperature": {
+              "final": null,
+              "net_change": null,
+              "user_correction": null
+            }
+          },
+          "observations": [],
+          "rule": "同一上下文的实际评分与修正优先；范围是证据而非硬边界；中性3分不进入正向统计。",
+          "sample_count": 0,
+          "scope": {
+            "goal": "focus",
+            "room": "living",
+            "time_period": "evening"
+          }
+        },
+        "memory_ids": [
+          "knowledge-calibration",
+          "knowledge-personal-feedback"
+        ],
+        "model": "qwen4-max",
+        "model_output": {
+          "decision": "propose",
+          "evidence_ids": [
+            "knowledge-calibration",
+            "knowledge-personal-feedback"
+          ],
+          "reason": "按你的明确要求做清爽冷白的工作氛围：亮度从65提到85（对照brightness-100，接近其整体照度但保留一点余量，避免晚间过曝刺眼），色温从4000升到5800K（对照temperature-6500的冷白方向，沙发与阅读区更中性清爽），氛围色由暖黄#EDC58C改为淡冷蓝#A9C6E6，比accent-cool的#6F9DFF更淡，只轻微染书架与沙发反射，不抢阅读区。这是一次可随时回退的试用，若觉得偏冷或偏亮告诉我即可回调。",
+          "scale_basis": "feedback_scale中sample_count=0、无个人记忆，属初次试用；幅度仅依据本次明确指令与参考图标尺（current 65/4000 对比 brightness-100、temperature-6500），取中间偏高档而非离散端点，未假设任何个人偏好。",
+          "target": {
+            "brightness": 85,
+            "color": "#A9C6E6",
+            "temperature": 5800
+          },
+          "visual_reference_ids": [
+            "current",
+            "brightness-100",
+            "brightness-55",
+            "temperature-6500",
+            "accent-cool"
+          ]
+        },
+        "reason": "按你的明确要求做清爽冷白的工作氛围：亮度从65提到85（对照brightness-100，接近其整体照度但保留一点余量，避免晚间过曝刺眼），色温从4000升到5800K（对照temperature-6500的冷白方向，沙发与阅读区更中性清爽），氛围色由暖黄#EDC58C改为淡冷蓝#A9C6E6，比accent-cool的#6F9DFF更淡，只轻微染书架与沙发反射，不抢阅读区。这是一次可随时回退的试用，若觉得偏冷或偏亮告诉我即可回调。",
+        "request_id": "708c4f62-2fdb-4716-befc-04cb96298762",
+        "retrieval_mode": "bm25",
+        "retrieved": [
+          {
+            "evidence_type": "renderer_contract",
+            "goal": "adaptive",
+            "id": "knowledge-calibration",
+            "kind": "knowledge",
+            "retrieval_score": 1.0,
+            "source": "Luma v3 参数标尺约定",
+            "text": "亮度、色温、氛围色需要通过当前渲染器的参考图理解。个人反馈优先于通用设计假设；参考图不是候选列表。"
+          },
+          {
+            "evidence_type": "interaction_contract",
+            "goal": "adaptive",
+            "id": "knowledge-personal-feedback",
+            "kind": "knowledge",
+            "retrieval_score": 0.374,
+            "source": "Luma 用户反馈约定",
+            "text": "同一用户实际评分、最终灯光和手动修正幅度是个性化依据。初次使用没有个人偏好证据；不能从情绪类别或模型自己的建议虚构喜好。"
+          }
+        ],
+        "scale_basis": "feedback_scale中sample_count=0、无个人记忆，属初次试用；幅度仅依据本次明确指令与参考图标尺（current 65/4000 对比 brightness-100、temperature-6500），取中间偏高档而非离散端点，未假设任何个人偏好。",
+        "scope": {
+          "goal": "focus",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "target": {
+          "brightness": 85,
+          "color": "#A9C6E6",
+          "temperature": 5800
+        },
+        "trace": [
+          "validate_input",
+          "load_scene_images",
+          "retrieve_user_feedback",
+          "measure_personal_scale",
+          "vision_generate_parameters",
+          "validate_parameters"
+        ],
+        "visual_reference_ids": [
+          "current",
+          "brightness-100",
+          "brightness-55",
+          "temperature-6500",
+          "accent-cool"
+        ],
+        "warnings": []
+      },
+      "playback_transition_ms": 0
+    },
+    {
+      "case": {
+        "id": "angry",
+        "title": "愤怒",
+        "goal": "relax",
+        "goal_label": "想降低刺激，安静放松",
+        "video": "01-01-05-02-01-01-01.mp4",
+        "instruction": "我想平静下来，安静休息一会儿，不需要阅读或工作。希望空间更暗、更柔和、更温暖，避免明亮白光和鲜艳刺激的颜色。请结合场景参考图决定参数。",
+        "user_id": "demo_video_v1_angry",
+        "presentation": {
+          "goal": "想降低刺激，安静放松",
+          "quote": "我想平静下来，安静休息一会儿，不需要阅读或工作。希望空间更暗、更柔和、更温暖，避免明亮白光和鲜艳刺激的颜色。请结合场景参考图决定参数。",
+          "mood": "安静的休息空间",
+          "note": "Agent 根据视频分析、用户目标和实际场景参考图生成本次参数。",
+          "accent": "#c69a6b"
+        },
+        "perception": {
+          "activity_level": null,
+          "confidence": 0.8389462232589722,
+          "emotion": "angry",
+          "request_id": "b3fead74-7e77-489c-b456-19ea4f50a060",
+          "sources": [
+            "face",
+            "voice"
+          ],
+          "status": "estimated"
+        }
+      },
+      "session_id": "v3-944bd96c56f241c084006c5391effd4a",
+      "reference": {
+        "brightness": 65,
+        "temperature": 4000,
+        "color": "#EDC58C"
+      },
+      "actual_light": {
+        "brightness": 30,
+        "color": "#C99A6B",
+        "temperature": 2600
+      },
+      "applied_command": {
+        "command_id": "d6f54a1d-0772-45f6-82fd-9e700173ebfc",
+        "created_at_ms": 1795607701624,
+        "origin": "confirmed",
+        "proposal_id": "decision_62c20950f3cc46918ca0553a3fb86f3c",
+        "status": "applied",
+        "target": {
+          "brightness": 30,
+          "color": "#C99A6B",
+          "temperature": 2600
+        },
+        "transition_ms": 4000
+      },
+      "render_context": {
+        "camera": {
+          "aspect": 1.6,
+          "fov": 36,
+          "position": [
+            10.099999999999998,
+            7.7,
+            12.299999999999999
+          ],
+          "target": [
+            0,
+            1,
+            -0.15
+          ]
+        },
+        "exposure": 1.05,
+        "renderer": "luma-v3-1",
+        "room": "living",
+        "zones": {
+          "accent": 1,
+          "ambient": 1,
+          "task": 1
+        }
+      },
+      "decision": {
+        "audit": {
+          "image_count": 9,
+          "model_input": {
+            "context": {
+              "current_light": {
+                "brightness": 65,
+                "color": "#EDC58C",
+                "temperature": 4000
+              },
+              "instruction": "我想平静下来，安静休息一会儿，不需要阅读或工作。希望空间更暗、更柔和、更温暖，避免明亮白光和鲜艳刺激的颜色。请结合场景参考图决定参数。",
+              "perception": {
+                "activity_level": null,
+                "confidence": 0.8389462232589722,
+                "emotion": "angry",
+                "request_id": "b3fead74-7e77-489c-b456-19ea4f50a060",
+                "sources": [
+                  "face",
+                  "voice"
+                ],
+                "status": "estimated"
+              },
+              "request_id": "8a61d60b-db2f-4cf1-aa38-0baa97977e99",
+              "scene_reference_id": "scene_99e774ce66b04f8dac70ccd0761965f7",
+              "scope": {
+                "goal": "relax",
+                "room": "living",
+                "time_period": "evening"
+              },
+              "user_id": "demo_video_v1_angry"
+            },
+            "feedback_scale": {
+              "comparable_positive_count": 0,
+              "evidence_level": "none",
+              "learned_ranges": {
+                "brightness": {
+                  "final": null,
+                  "net_change": null,
+                  "user_correction": null
+                },
+                "temperature": {
+                  "final": null,
+                  "net_change": null,
+                  "user_correction": null
+                }
+              },
+              "observations": [],
+              "rule": "同一上下文的实际评分与修正优先；范围是证据而非硬边界；中性3分不进入正向统计。",
+              "sample_count": 0,
+              "scope": {
+                "goal": "relax",
+                "room": "living",
+                "time_period": "evening"
+              }
+            },
+            "mandatory_constraints": {
+              "brightness": {
+                "max": 100,
+                "min": 10
+              },
+              "temperature": {
+                "max": 6500,
+                "min": 2200
+              }
+            },
+            "parameter_contract": {
+              "baseline": {
+                "brightness": 65,
+                "color": "#EDC58C",
+                "temperature": 4000
+              },
+              "brightness": {
+                "meaning": "值越高，全局与主灯越亮；最终观感受相机曝光、材质、分区强度影响，必须对照参考图。",
+                "range": [
+                  10,
+                  100
+                ],
+                "renderer_mapping": "b=value/100; main=(2+24*b)*ambient; task=(3+27*b)*task; sun=0.12+1.45*b",
+                "unit": "renderer percent (not lux)"
+              },
+              "color": {
+                "format": "#RRGGBB",
+                "meaning": "氛围灯、沙发反射光与少量墙面染色；不是把整个房间涂成此颜色。可自由选合法RGB。"
+              },
+              "reference_policy": "参考图是标尺，不是候选方案；输出可以处在参考值之间。三项参数可以独立决定。",
+              "temperature": {
+                "meaning": "2200偏暖黄，4000中性偏暖，6500偏冷白；改变主灯/阅读灯的颜色，不是亮度。",
+                "range": [
+                  2200,
+                  6500
+                ],
+                "step": 100,
+                "unit": "K"
+              },
+              "uncontrolled": "分区强度、布局、相机由render_context描述，本次模型只输出brightness/temperature/color。"
+            },
+            "personal_preferences": [],
+            "retrieved_data": [
+              {
+                "evidence_type": "renderer_contract",
+                "goal": "adaptive",
+                "id": "knowledge-calibration",
+                "kind": "knowledge",
+                "retrieval_score": 1.0,
+                "source": "Luma v3 参数标尺约定",
+                "text": "亮度、色温、氛围色需要通过当前渲染器的参考图理解。个人反馈优先于通用设计假设；参考图不是候选列表。"
+              },
+              {
+                "evidence_type": "interaction_contract",
+                "goal": "adaptive",
+                "id": "knowledge-personal-feedback",
+                "kind": "knowledge",
+                "retrieval_score": 0.385,
+                "source": "Luma 用户反馈约定",
+                "text": "同一用户实际评分、最终灯光和手动修正幅度是个性化依据。初次使用没有个人偏好证据；不能从情绪类别或模型自己的建议虚构喜好。"
+              }
+            ],
+            "scene_references": {
+              "frames": [
+                {
+                  "filename": "b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg",
+                  "id": "current",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg"
+                },
+                {
+                  "filename": "b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg",
+                  "id": "baseline",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/b02bf97cf541560359867fcc9d0b4aa9a84875ddcc5c360909e248cce2bce8f1.jpg"
+                },
+                {
+                  "filename": "41a5620f394ec06090883266cb7452c50e14d5f5f0d80dd81567972100252259.jpg",
+                  "id": "brightness-10",
+                  "light": {
+                    "brightness": 10,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/41a5620f394ec06090883266cb7452c50e14d5f5f0d80dd81567972100252259.jpg"
+                },
+                {
+                  "filename": "ef40fbbb984114fcffe753e5aa0f2bbf11112986c92d55b8bd5ac19cd9a6fa1f.jpg",
+                  "id": "brightness-55",
+                  "light": {
+                    "brightness": 55,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/ef40fbbb984114fcffe753e5aa0f2bbf11112986c92d55b8bd5ac19cd9a6fa1f.jpg"
+                },
+                {
+                  "filename": "03c58c39aae1f9871ec2ba61ff1f1e04acca89e7f3377707bb09949cf2bdfe32.jpg",
+                  "id": "brightness-100",
+                  "light": {
+                    "brightness": 100,
+                    "color": "#EDC58C",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/03c58c39aae1f9871ec2ba61ff1f1e04acca89e7f3377707bb09949cf2bdfe32.jpg"
+                },
+                {
+                  "filename": "6cce449190b8fbdf737a1b5e0de1e118b063a2060ddd5a2150e772a34b0e9174.jpg",
+                  "id": "temperature-2200",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 2200
+                  },
+                  "url": "/api/scene-images/6cce449190b8fbdf737a1b5e0de1e118b063a2060ddd5a2150e772a34b0e9174.jpg"
+                },
+                {
+                  "filename": "c605ffaa821591362a3c3070b6ac0582f52ffd6935cffcef3f74030e3c0bb9a5.jpg",
+                  "id": "temperature-6500",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#EDC58C",
+                    "temperature": 6500
+                  },
+                  "url": "/api/scene-images/c605ffaa821591362a3c3070b6ac0582f52ffd6935cffcef3f74030e3c0bb9a5.jpg"
+                },
+                {
+                  "filename": "10e43eace49b365957e19224e38de0d4daa0cb0ae77734e881fcf29194b44c5f.jpg",
+                  "id": "accent-warm",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#FF8855",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/10e43eace49b365957e19224e38de0d4daa0cb0ae77734e881fcf29194b44c5f.jpg"
+                },
+                {
+                  "filename": "4846eccf25357cf7cee1730460308ec20b9651e02f5f37f5d860d6be058d1ff3.jpg",
+                  "id": "accent-cool",
+                  "light": {
+                    "brightness": 65,
+                    "color": "#6F9DFF",
+                    "temperature": 4000
+                  },
+                  "url": "/api/scene-images/4846eccf25357cf7cee1730460308ec20b9651e02f5f37f5d860d6be058d1ff3.jpg"
+                }
+              ],
+              "id": "scene_99e774ce66b04f8dac70ccd0761965f7",
+              "render_context": {
+                "camera": {
+                  "aspect": 1.6,
+                  "fov": 36,
+                  "position": [
+                    10.099999999999998,
+                    7.7,
+                    12.299999999999999
+                  ],
+                  "target": [
+                    0,
+                    1,
+                    -0.15
+                  ]
+                },
+                "exposure": 1.05,
+                "renderer": "luma-v3-1",
+                "room": "living",
+                "zones": {
+                  "accent": 1,
+                  "ambient": 1,
+                  "task": 1
+                }
+              },
+              "session_id": "v3-944bd96c56f241c084006c5391effd4a",
+              "user_id": "demo_video_v1_angry"
+            }
+          },
+          "system_prompt_file": "luma_agent/prompts/environment.txt",
+          "system_prompt_sha256": "0d0f7156b552d7e6d8b7958b352844eb60592c7982c3f571746cdd461a2e6edc"
+        },
+        "created_at": "2026-11-25T11:55:00.882393+00:00",
+        "decision": "propose",
+        "decision_id": "decision_62c20950f3cc46918ca0553a3fb86f3c",
+        "duration": 4,
+        "engine": "vision_llm",
+        "feedback_scale": {
+          "comparable_positive_count": 0,
+          "evidence_level": "none",
+          "learned_ranges": {
+            "brightness": {
+              "final": null,
+              "net_change": null,
+              "user_correction": null
+            },
+            "temperature": {
+              "final": null,
+              "net_change": null,
+              "user_correction": null
+            }
+          },
+          "observations": [],
+          "rule": "同一上下文的实际评分与修正优先；范围是证据而非硬边界；中性3分不进入正向统计。",
+          "sample_count": 0,
+          "scope": {
+            "goal": "relax",
+            "room": "living",
+            "time_period": "evening"
+          }
+        },
+        "memory_ids": [
+          "knowledge-calibration",
+          "knowledge-personal-feedback"
+        ],
+        "model": "qwen4-max",
+        "model_output": {
+          "decision": "propose",
+          "evidence_ids": [
+            "knowledge-calibration",
+            "knowledge-personal-feedback"
+          ],
+          "reason": "你想安静休息、不阅读，我把整体亮度从65降到30（介于brightness-55与brightness-10之间，沙发与茶几仍可辨、墙面明显退暗），色温从4000降到2600K，靠近2200K的暖黄但保留一点层次，氛围色改为低饱和的柔和暖琥珀#C99A6B，避免accent-warm那种鲜艳橙红刺激。若还偏亮可再降到20左右。",
+          "scale_basis": "该用户在relax/living/evening下feedback_scale样本数为0、无任何评分或手动修正，因此幅度不来自个人偏好，仅为对照参考图标尺的一次可撤销初次试用：亮度取10与55之间的中间偏暗值，色温取4000与2200之间偏暖值。",
+          "target": {
+            "brightness": 30,
+            "color": "#C99A6B",
+            "temperature": 2600
+          },
+          "visual_reference_ids": [
+            "current",
+            "brightness-55",
+            "brightness-10",
+            "temperature-2200",
+            "accent-warm"
+          ]
+        },
+        "reason": "你想安静休息、不阅读，我把整体亮度从65降到30（介于brightness-55与brightness-10之间，沙发与茶几仍可辨、墙面明显退暗），色温从4000降到2600K，靠近2200K的暖黄但保留一点层次，氛围色改为低饱和的柔和暖琥珀#C99A6B，避免accent-warm那种鲜艳橙红刺激。若还偏亮可再降到20左右。",
+        "request_id": "8a61d60b-db2f-4cf1-aa38-0baa97977e99",
+        "retrieval_mode": "bm25",
+        "retrieved": [
+          {
+            "evidence_type": "renderer_contract",
+            "goal": "adaptive",
+            "id": "knowledge-calibration",
+            "kind": "knowledge",
+            "retrieval_score": 1.0,
+            "source": "Luma v3 参数标尺约定",
+            "text": "亮度、色温、氛围色需要通过当前渲染器的参考图理解。个人反馈优先于通用设计假设；参考图不是候选列表。"
+          },
+          {
+            "evidence_type": "interaction_contract",
+            "goal": "adaptive",
+            "id": "knowledge-personal-feedback",
+            "kind": "knowledge",
+            "retrieval_score": 0.385,
+            "source": "Luma 用户反馈约定",
+            "text": "同一用户实际评分、最终灯光和手动修正幅度是个性化依据。初次使用没有个人偏好证据；不能从情绪类别或模型自己的建议虚构喜好。"
+          }
+        ],
+        "scale_basis": "该用户在relax/living/evening下feedback_scale样本数为0、无任何评分或手动修正，因此幅度不来自个人偏好，仅为对照参考图标尺的一次可撤销初次试用：亮度取10与55之间的中间偏暗值，色温取4000与2200之间偏暖值。",
+        "scope": {
+          "goal": "relax",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "target": {
+          "brightness": 30,
+          "color": "#C99A6B",
+          "temperature": 2600
+        },
+        "trace": [
+          "validate_input",
+          "load_scene_images",
+          "retrieve_user_feedback",
+          "measure_personal_scale",
+          "vision_generate_parameters",
+          "validate_parameters"
+        ],
+        "visual_reference_ids": [
+          "current",
+          "brightness-55",
+          "brightness-10",
+          "temperature-2200",
+          "accent-warm"
+        ],
+        "warnings": []
+      },
+      "playback_transition_ms": 0
+    }
+  ]
+}

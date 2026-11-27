@@ -1,0 +1,60 @@
+[
+  {
+    "request_id": "b63e8c21-4f09-4b72-8c15-6732e901ad48",
+    "emotion": "happy",
+    "status": "estimated",
+    "confidence": 0.88,
+    "activity_level": "medium",
+    "sources": [
+      "face",
+      "voice",
+      "pose"
+    ]
+  },
+  {
+    "request_id": "d70a1f43-6c85-42e9-a217-90f5b38ce462",
+    "emotion": "sad",
+    "status": "user_reported",
+    "confidence": null,
+    "activity_level": "low",
+    "sources": [
+      "transcript",
+      "pose"
+    ]
+  },
+  {
+    "request_id": "81c5a720-e934-49bf-b618-2d703fa5c896",
+    "emotion": "angry",
+    "status": "estimated",
+    "confidence": 0.82,
+    "activity_level": "high",
+    "sources": [
+      "face",
+      "voice",
+      "pose"
+    ]
+  },
+  {
+    "request_id": "a4927e16-08bd-453c-9f62-c83174e0ba95",
+    "emotion": "neutral",
+    "status": "estimated",
+    "confidence": 0.76,
+    "activity_level": "low",
+    "sources": [
+      "face",
+      "pose"
+    ]
+  },
+  {
+    "request_id": "f2b603d8-751a-4c90-ae36-1498b7d025cf",
+    "emotion": null,
+    "status": "uncertain",
+    "confidence": null,
+    "activity_level": "medium",
+    "sources": [
+      "face",
+      "voice",
+      "pose"
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "excited",
+    "title": "兴奋雀跃",
+    "english": "EXCITED",
+    "goal": "social",
+    "goal_label": "想庆祝，延续兴奋",
+    "instruction": "模拟用户自述：我今天特别开心、兴奋，刚完成一件重要的事，朋友马上来一起庆祝。我想延续这种明快热烈的感觉，希望空间温暖、有活力，有鲜明的庆祝氛围；我主动希望看得出变化，不想变成暗淡的休息环境。请结合参考图决定参数，不需要我指定数值。",
+    "user_id": "demo_triad_v1_excited",
+    "perception": {
+      "request_id": "09e9b559-1030-4628-8015-ee0a95d621b8",
+      "emotion": "happy",
+      "status": "user_reported",
+      "confidence": null,
+      "activity_level": "high",
+      "sources": [
+        "transcript",
+        "pose"
+      ]
+    }
+  },
+  {
+    "id": "low",
+    "title": "疲惫低落",
+    "english": "LOW & TIRED",
+    "goal": "focus",
+    "goal_label": "想提振精神，继续阅读",
+    "instruction": "模拟用户自述：我现在很低落、没精神，身体懒得动，但并不想继续消沉或睡觉。我想重新振作起来，接着阅读和完成手上的事情；希望灯光明亮、清爽、偏冷白，帮助我切换到清醒利落的工作氛围。我主动想要明显的改变，请根据参考图决定幅度。",
+    "user_id": "demo_triad_v1_low",
+    "perception": {
+      "request_id": "bb93b6f3-9291-4daf-a8d4-b1640cb82c8f",
+      "emotion": "sad",
+      "status": "user_reported",
+      "confidence": null,
+      "activity_level": "low",
+      "sources": [
+        "transcript",
+        "pose"
+      ]
+    }
+  },
+  {
+    "id": "tense",
+    "title": "紧张不安",
+    "english": "TENSE",
+    "goal": "relax",
+    "goal_label": "想降低刺激，安静放松",
+    "instruction": "模拟用户自述：我很紧张、坐立不安，脑子停不下来。现在不需要阅读或工作，只想安静坐着，让自己慢下来；希望空间明显更暗、更柔和、更温暖，有被包围的安静感，避免亮白灯光和鲜艳刺激的氛围色。请根据参考图生成一次可撤销的放松方案。",
+    "user_id": "demo_triad_v1_tense",
+    "perception": {
+      "request_id": "945736e3-84c4-4d59-8bd7-ac0b708ce968",
+      "emotion": "fear",
+      "status": "user_reported",
+      "confidence": null,
+      "activity_level": "high",
+      "sources": [
+        "transcript",
+        "pose"
+      ]
+    }
+  }
+]

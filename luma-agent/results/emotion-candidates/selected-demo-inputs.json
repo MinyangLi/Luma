@@ -1,0 +1,92 @@
+{
+  "source": "https://zenodo.org/records/1188976",
+  "dataset": "RAVDESS",
+  "attribution": "Livingstone SR, Russo FA (2018). The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS). PLoS ONE 13(5): e0196391. https://doi.org/10.1371/journal.pone.0196391",
+  "license": "CC BY-NC-SA 4.0",
+  "selection_note": "Curated demo inputs, verified using the local emotion API. All attempted candidates and their actual results remain in recognition-results.json.",
+  "selected": [
+    {
+      "emotion_label": "happy",
+      "filename": "01-01-03-02-01-01-01.mp4",
+      "archive_member": "Actor_01/01-01-03-02-01-01-01.mp4",
+      "seconds": 8.466,
+      "actual_result": {
+        "request_id": "60a3beee-fa1a-4eb7-a554-668d8ee7ddb7",
+        "emotion": "happy",
+        "status": "estimated",
+        "confidence": 0.9500542670488359,
+        "activity_level": null,
+        "sources": [
+          "face",
+          "voice"
+        ]
+      },
+      "duration_seconds": 3.670333,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "codec_type": "audio"
+        }
+      ]
+    },
+    {
+      "emotion_label": "sad",
+      "filename": "01-01-04-02-01-02-01.mp4",
+      "archive_member": "Actor_01/01-01-04-02-01-02-01.mp4",
+      "seconds": 2.439,
+      "actual_result": {
+        "request_id": "abe71f89-0989-4e3e-bdd0-57ee2ee5a108",
+        "emotion": "sad",
+        "status": "estimated",
+        "confidence": 1.0,
+        "activity_level": null,
+        "sources": [
+          "voice"
+        ]
+      },
+      "duration_seconds": 3.703708,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "codec_type": "audio"
+        }
+      ]
+    },
+    {
+      "emotion_label": "angry",
+      "filename": "01-01-05-02-01-01-01.mp4",
+      "archive_member": "Actor_01/01-01-05-02-01-01-01.mp4",
+      "seconds": 3.497,
+      "actual_result": {
+        "request_id": "060e8f60-5d83-42ed-a9ff-1502c5d3a188",
+        "emotion": "angry",
+        "status": "estimated",
+        "confidence": 0.8389462232589722,
+        "activity_level": null,
+        "sources": [
+          "face",
+          "voice"
+        ]
+      },
+      "duration_seconds": 4.104104,
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "codec_type": "audio"
+        }
+      ]
+    }
+  ]
+}

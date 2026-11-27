@@ -1,0 +1,274 @@
+{
+  "case": 2,
+  "label": "悲伤",
+  "name": "sad",
+  "input": {
+    "activity_level": "low",
+    "confidence": null,
+    "emotion": "sad",
+    "request_id": "d70a1f43-6c85-42e9-a217-90f5b38ce462",
+    "sources": [
+      "transcript",
+      "pose"
+    ],
+    "status": "user_reported"
+  },
+  "mock_input": true,
+  "initial_light": {
+    "brightness": 65,
+    "temperature": 4000,
+    "color": "#EDC58C"
+  },
+  "goal": "adaptive",
+  "room": "living",
+  "time_period": "evening",
+  "user_id": "output_sad",
+  "session_id": "v3-44d8fe909ff34f8794b12efc4dc01f4e",
+  "decision": "propose",
+  "reason": "目标为放松且当前情绪低落、活动量低，采用小幅调暗并略降色温的渐进暖光方案更贴合放松策略。",
+  "final_light": {
+    "brightness": 55,
+    "color": "#EDC58C",
+    "temperature": 3700
+  },
+  "engine": "llm",
+  "retrieval_mode": "bm25",
+  "execution": "applied",
+  "transition_ms": 4000,
+  "screenshot": "02-sad.jpg",
+  "agent_result": {
+    "candidates": [
+      {
+        "evidence_ids": [
+          "strategy-relax"
+        ],
+        "id": "small-step",
+        "target": {
+          "brightness": 55,
+          "color": "#EDC58C",
+          "temperature": 3700
+        }
+      },
+      {
+        "evidence_ids": [
+          "strategy-relax"
+        ],
+        "id": "temperature-only",
+        "target": {
+          "brightness": 65,
+          "color": "#EDC58C",
+          "temperature": 3700
+        }
+      }
+    ],
+    "created_at": "2026-11-24T08:31:43.294733+00:00",
+    "decision": "propose",
+    "decision_id": "decision_eef148c65fe74baf8908d3cdbdd46b71",
+    "duration": 4,
+    "engine": "llm",
+    "memory_ids": [
+      "strategy-relax"
+    ],
+    "reason": "目标为放松且当前情绪低落、活动量低，采用小幅调暗并略降色温的渐进暖光方案更贴合放松策略。",
+    "request_id": "03bc0a78-9211-4fab-bb6c-ebc565c818fc",
+    "retrieval_mode": "bm25",
+    "retrieved": [
+      {
+        "delta": {
+          "brightness": -10,
+          "temperature": -300
+        },
+        "evidence_type": "design_hypothesis",
+        "goal": "relax",
+        "id": "strategy-relax",
+        "kind": "knowledge",
+        "retrieval_score": 3.0,
+        "source": "Luma 原型 rest/soothe 策略，缩小为渐进调整",
+        "text": "relax 放松 休息 sad fear angry disgust。可先尝试稍暖、略暗的光，用户偏好和明确目标优先。这是项目设计假设。",
+        "title": "放松时的小幅暖光尝试"
+      },
+      {
+        "delta": {
+          "brightness": 5,
+          "temperature": -200
+        },
+        "evidence_type": "design_hypothesis",
+        "goal": "social",
+        "id": "strategy-social",
+        "kind": "knowledge",
+        "retrieval_score": 0.11,
+        "source": "Luma 原型 social 策略，缩小为渐进调整",
+        "text": "social 交流 happy 开心。可尝试略亮、稍暖的光，优先用户当前需求。这是项目设计假设。",
+        "title": "交流时的暖亮光尝试"
+      }
+    ],
+    "scope": {
+      "goal": "relax",
+      "room": "living",
+      "time_period": "evening"
+    },
+    "target": {
+      "brightness": 55,
+      "color": "#EDC58C",
+      "temperature": 3700
+    },
+    "trace": [
+      "validate_input",
+      "retrieve_context",
+      "generate_candidates",
+      "select_proposal",
+      "validate_proposal"
+    ],
+    "warnings": []
+  },
+  "events": [
+    {
+      "event": "context",
+      "payload": {
+        "goal": "adaptive",
+        "room": "living",
+        "time_period": "evening"
+      },
+      "revision": 1,
+      "server_time_ms": 1795509101395
+    },
+    {
+      "event": "perception",
+      "payload": {
+        "goal": "adaptive",
+        "perception": {
+          "activity_level": "low",
+          "confidence": null,
+          "emotion": "sad",
+          "request_id": "d70a1f43-6c85-42e9-a217-90f5b38ce462",
+          "sources": [
+            "transcript",
+            "pose"
+          ],
+          "status": "user_reported"
+        },
+        "request_id": "03bc0a78-9211-4fab-bb6c-ebc565c818fc"
+      },
+      "revision": 2,
+      "server_time_ms": 1795509101399
+    },
+    {
+      "event": "agent_result",
+      "payload": {
+        "candidates": [
+          {
+            "evidence_ids": [
+              "strategy-relax"
+            ],
+            "id": "small-step",
+            "target": {
+              "brightness": 55,
+              "color": "#EDC58C",
+              "temperature": 3700
+            }
+          },
+          {
+            "evidence_ids": [
+              "strategy-relax"
+            ],
+            "id": "temperature-only",
+            "target": {
+              "brightness": 65,
+              "color": "#EDC58C",
+              "temperature": 3700
+            }
+          }
+        ],
+        "created_at": "2026-11-24T08:31:43.294733+00:00",
+        "decision": "propose",
+        "decision_id": "decision_eef148c65fe74baf8908d3cdbdd46b71",
+        "duration": 4,
+        "engine": "llm",
+        "memory_ids": [
+          "strategy-relax"
+        ],
+        "reason": "目标为放松且当前情绪低落、活动量低，采用小幅调暗并略降色温的渐进暖光方案更贴合放松策略。",
+        "request_id": "03bc0a78-9211-4fab-bb6c-ebc565c818fc",
+        "retrieval_mode": "bm25",
+        "retrieved": [
+          {
+            "delta": {
+              "brightness": -10,
+              "temperature": -300
+            },
+            "evidence_type": "design_hypothesis",
+            "goal": "relax",
+            "id": "strategy-relax",
+            "kind": "knowledge",
+            "retrieval_score": 3.0,
+            "source": "Luma 原型 rest/soothe 策略，缩小为渐进调整",
+            "text": "relax 放松 休息 sad fear angry disgust。可先尝试稍暖、略暗的光，用户偏好和明确目标优先。这是项目设计假设。",
+            "title": "放松时的小幅暖光尝试"
+          },
+          {
+            "delta": {
+              "brightness": 5,
+              "temperature": -200
+            },
+            "evidence_type": "design_hypothesis",
+            "goal": "social",
+            "id": "strategy-social",
+            "kind": "knowledge",
+            "retrieval_score": 0.11,
+            "source": "Luma 原型 social 策略，缩小为渐进调整",
+            "text": "social 交流 happy 开心。可尝试略亮、稍暖的光，优先用户当前需求。这是项目设计假设。",
+            "title": "交流时的暖亮光尝试"
+          }
+        ],
+        "scope": {
+          "goal": "relax",
+          "room": "living",
+          "time_period": "evening"
+        },
+        "target": {
+          "brightness": 55,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "trace": [
+          "validate_input",
+          "retrieve_context",
+          "generate_candidates",
+          "select_proposal",
+          "validate_proposal"
+        ],
+        "warnings": []
+      },
+      "revision": 3,
+      "server_time_ms": 1795509103299
+    },
+    {
+      "event": "confirm",
+      "payload": {
+        "action": "confirm",
+        "expected_revision": 3,
+        "proposal_id": "decision_eef148c65fe74baf8908d3cdbdd46b71",
+        "request_id": "8b8ccbae-a15e-436f-adfe-e94a83af60fb",
+        "session_id": "v3-44d8fe909ff34f8794b12efc4dc01f4e"
+      },
+      "revision": 4,
+      "server_time_ms": 1795509152811
+    },
+    {
+      "event": "ack",
+      "payload": {
+        "actual_light": {
+          "brightness": 55,
+          "color": "#EDC58C",
+          "temperature": 3700
+        },
+        "command_id": "179ad286-341c-45d2-9900-589e3851d68d",
+        "request_id": "31a797e1-110b-4be5-8afc-4c9d78d4332d",
+        "session_id": "v3-44d8fe909ff34f8794b12efc4dc01f4e",
+        "status": "applied"
+      },
+      "revision": 5,
+      "server_time_ms": 1795509156827
+    }
+  ]
+}

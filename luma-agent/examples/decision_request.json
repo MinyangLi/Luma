@@ -1,0 +1,19 @@
+{
+  "request_id": "7ecc6990-46b7-44a7-8bf4-08538643b9e4",
+  "user_id": "example_user",
+  "perception": {
+    "request_id": "67e550f7-c71b-48ab-8fee-dcb50be32527",
+    "emotion": "sad",
+    "status": "user_reported",
+    "confidence": null,
+    "activity_level": "low",
+    "sources": ["transcript", "pose"]
+  },
+  "goal": "relax",
+  "context": {
+    "room": "living",
+    "time_period": "evening",
+    "current_light": {"brightness": 65, "temperature": 4000, "color": "#F5C98B"}
+  },
+  "instruction": ""
+}

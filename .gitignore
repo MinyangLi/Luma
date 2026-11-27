@@ -1,0 +1,36 @@
+# Local credentials and personal experience records
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
+luma-agent/data/scene-images/
+luma-agent/results/music-check/
+luma-agent/results/live-input-check/
+
+# Reinstall dependencies; fetch weights with emotion_module.prepare_models
+.venv/
+venv/
+.conda/
+.conda-pkgs/
+.ffmpeg/
+.runtime/
+node_modules/
+__pycache__/
+*.py[cod]
+models/
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.task
+.DS_Store
+*.part
+
+# Local-only audio: source links remain in the catalogue
+luma-agent/data/music-library/audio/happy-*
+luma-agent/data/music-library/audio/angry-*
+luma-agent/data/music-library/originals/

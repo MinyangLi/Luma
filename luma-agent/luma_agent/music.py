@@ -15,13 +15,22 @@ TAGS = {
     "calm-clair-de-lune": ["钢琴", "舒展", "柔和", "无人声"],
     "calm-reverie": ["钢琴", "梦幻", "流动", "无人声"],
     "calm-gymnopedie-1": ["钢琴", "缓慢", "留白", "无人声"],
-    "happy-sky-high": ["EDM", "旋律电音", "明亮", "强节拍"],
-    "happy-invincible": ["Melodic Dubstep", "电音", "低频", "强节拍"],
+    "happy-mozart-k525-allegro": ["弦乐", "古典", "明快", "轻盈", "无人声"],
+    "happy-the-entertainer": ["钢琴", "Ragtime", "轻快", "切分节奏", "无人声"],
     "happy-second-waltz-preview": ["管弦乐", "圆舞曲", "舞动", "无人声"],
     "angry-thunder-god-preview": ["旋律死亡金属", "嘶吼人声", "重型吉他"],
     "angry-stranded-preview": ["金属", "人声", "厚重", "紧绷"],
     "angry-fuel-live-preview": ["重型摇滚", "金属", "人声", "现场版"],
 }
+
+
+def model_music_data(value):
+    """Strip retired loudness fields from legacy records."""
+    if isinstance(value, dict):
+        return {key: model_music_data(item) for key, item in value.items() if key not in ("volume", "text")}
+    if isinstance(value, list):
+        return [model_music_data(item) for item in value]
+    return value
 
 
 class Music:
@@ -51,8 +60,11 @@ class Music:
 
     def context(self, request):
         with self.store.lock:
-            episodes = self.store.documents(request["user_id"], "music_episode")[:200]
+            episodes = [model_music_data(e) for e in self.store.documents(request["user_id"], "music_episode")
+                        if e.get("action") != "volume"][:200]
             prefs = self.store.documents(request["user_id"], "music_preference")
+        for episode in episodes:
+            episode["text"] = encode(episode)
         query = encode({"emotion": request["perception"]["emotion"], "expression": request["instruction"], "scope": request["scope"]})
         scores = bm25(query, [e["text"] for e in episodes])
         for i, e in enumerate(episodes):
@@ -63,10 +75,9 @@ class Music:
         # Keep recent corrections and negative evidence visible even when vocabulary differs.
         picked += episodes[:3] + [e for e, _ in ranked if e["action"] == "dislike"][:2]
         picked = list({e["id"]: e for e in picked}.values())
-        return {"catalogue": self.catalogue(), "current": request.get("current_music", {}),
+        return {"catalogue": self.catalogue(), "current": model_music_data(request.get("current_music", {})),
                 "auto_enabled": prefs[0]["auto_enabled"] if prefs else True,
-                "preferences": prefs, "memories": picked, "retrieval_mode": "bm25",
-                "volume_contract": {"min": 0, "max": 100, "unit": "browser gain percent, not dB", "initial_default": 20}}
+                "preferences": prefs, "memories": picked, "retrieval_mode": "bm25"}
 
     def validate(self, value, context):
         schema.object_value(value, "music")
@@ -77,24 +88,22 @@ class Music:
         allowed = {x["id"] for x in context["memories"] + context["preferences"]}
         schema.require(isinstance(ids, list) and all(isinstance(x, str) and x in allowed for x in ids), "音乐引用了未知记忆")
         if not context["auto_enabled"]:
-            return {"action": "stop", "track_id": None, "volume": 0,
+            return {"action": "stop", "track_id": None,
                     "reason": "已按你的设置关闭自动配乐。", "memory_ids": ids}
         if action != "play":
-            return {"action": action, "track_id": None, "volume": 0, "reason": reason, "memory_ids": ids}
+            return {"action": action, "track_id": None, "reason": reason, "memory_ids": ids}
         tid = value.get("track_id")
         schema.require(isinstance(tid, str) and tid in self.tracks, "曲目不在本地曲库中")
-        volume = schema.number(value.get("volume"), 0, 100, "music.volume")
-        return {"action": action, "track_id": tid, "volume": round(volume), "reason": reason, "memory_ids": ids}
+        return {"action": action, "track_id": tid, "reason": reason, "memory_ids": ids}
 
-    def remember(self, user, snapshot, action, comment="", volume=None):
+    def remember(self, user, snapshot, action, comment=""):
         """Only explicit user events enter RAG; playback ACKs never enter preference memory."""
         episode = {"id": "music_episode_" + uuid4().hex, "kind": "music_episode", "user_id": user,
             "scope": snapshot["scope"], "emotion": snapshot.get("emotion"),
             "user_expression": snapshot.get("user_expression", ""), "session_id": snapshot.get("session_id"),
             "command_id": snapshot.get("command_id"), "decision_id": snapshot.get("decision_id"),
-            "proposed_music": copy.deepcopy(snapshot.get("proposed_music")),
+            "proposed_music": model_music_data(snapshot.get("proposed_music")),
             "track_id": snapshot.get("track_id"), "category": snapshot.get("category"),
-            "volume": volume if volume is not None else snapshot.get("volume"),
             "played": snapshot.get("played", False), "action": action, "comment": comment,
             "created_at": now()}
         if action in ("like", "dislike"):
@@ -112,12 +121,13 @@ class Music:
 
 
 def initial_music():
-    return {"revision": 0, "command_id": None, "track_id": None, "volume": 20,
+    return {"revision": 0, "command_id": None, "track_id": None,
             "action": "keep", "status": "idle", "played": False, "reason": "生成环境后自动配乐。"}
 
 
 def music_command(m, sid, choice, origin, decision_id=None):
-    old = m.setdefault("music", initial_music())
+    old = model_music_data(m.setdefault("music", initial_music()))
+    choice = model_music_data(choice)
     tid = choice.get("track_id", old.get("track_id"))
     current = {**old, **choice, "revision": old["revision"] + 1, "command_id": "music_" + uuid4().hex,
                "status": "pending", "origin": origin, "decision_id": decision_id or old.get("decision_id"),

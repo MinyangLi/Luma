@@ -34,3 +34,11 @@ models/
 luma-agent/data/music-library/audio/happy-*
 luma-agent/data/music-library/audio/angry-*
 luma-agent/data/music-library/originals/
+!luma-agent/data/music-library/audio/happy-mozart-k525-allegro.ogg
+!luma-agent/data/music-library/audio/happy-the-entertainer.ogg
+
+# Local demo footage, edit intermediates and session captures
+luma-agent/results/candid-demo/
+luma-agent/results/complete-demo/
+luma-agent/results/complete-demo-en/
+luma-agent/results/new-demo-inputs/

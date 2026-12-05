@@ -2,17 +2,16 @@
 // Each command is consumed once; polling never restarts a track.
 export class MusicPlayer {
  constructor({contextFactory=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)(),fetchAudio=url=>fetch(url),onStatus=()=>{}}={}){
-  Object.assign(this,{contextFactory,fetchAudio,onStatus,ctx:null,gain:null,source:null,current:null,seen:null,buffer:null,track:null,offset:0,startedAt:0,token:0,cache:new Map(),loading:false});
+  Object.assign(this,{contextFactory,fetchAudio,onStatus,ctx:null,source:null,current:null,seen:null,buffer:null,track:null,offset:0,startedAt:0,token:0,cache:new Map(),loading:false});
  }
  async unlock(){
   try{
-   if(!this.ctx){this.ctx=this.contextFactory();this.gain=this.ctx.createGain();this.gain.connect(this.ctx.destination)}
+   if(!this.ctx)this.ctx=this.contextFactory();
    await this.ctx.resume();return this.ctx.state==='running';
   }catch{return false}
  }
  emit(status,error=''){if(this.current)this.onStatus({...this.current,status,error})}
  position(){return this.source?Math.min(this.buffer?.duration||0,this.offset+this.ctx.currentTime-this.startedAt):this.offset}
- volume(value){if(this.gain)this.gain.gain.setValueAtTime(value/100,this.ctx.currentTime)}
  halt(reset=false){
   this.offset=reset?0:this.position();this.token++;this.loading=false;this.abort?.abort();
   if(this.source){this.source.onended=null;this.source.stop();this.source.disconnect();this.source=null}
@@ -21,10 +20,10 @@ export class MusicPlayer {
  async apply(command,tracks){
   const key=command?.session_id+':'+command?.command_id;
   if(!command?.command_id||key===this.seen)return;
-  this.seen=key;this.current={...command};this.volume(command.volume);
+  this.seen=key;this.current={...command};
   if(command.action==='pause'){this.halt();this.emit('paused');return}
   if(command.action==='stop'){this.halt(true);this.emit('stopped');return}
-  if(['keep','volume'].includes(command.action)){
+  if(command.action==='keep'){
    if(!this.loading)this.emit(this.source?'playing':this.track?'paused':'stopped');return;
   }
   if(command.action!=='play')return;
@@ -46,7 +45,7 @@ export class MusicPlayer {
    if(token!==this.token)return;
    if(this.ctx.state!=='running'){this.emit('blocked','点击播放以开启声音。');return}
    this.buffer=buffer;this.track=track.id;if(this.offset>=buffer.duration)this.offset=0;
-   const source=this.ctx.createBufferSource();source.buffer=buffer;source.connect(this.gain);this.source=source;
+   const source=this.ctx.createBufferSource();source.buffer=buffer;source.connect(this.ctx.destination);this.source=source;
    source.onended=()=>{if(this.source===source){this.source=null;this.offset=0;source.disconnect();this.emit('ended')}};
    this.startedAt=this.ctx.currentTime;source.start(0,this.offset);this.emit('playing');
   }catch(e){if(token===this.token&&e.name!=='AbortError')this.emit('error','音频暂时无法播放，请重试或换一首。')}
@@ -84,8 +83,6 @@ export async function mountMusic({api,getState,show,toast}){
  $('music-next').onclick=()=>request('action','next',{category:$('music-category').value});
  $('music-category').onchange=()=>request('action','select',{category:$('music-category').value});
  $('music-track').onchange=()=>request('action','select',{track_id:$('music-track').value});
- $('music-volume').oninput=()=>{player.volume(+$('music-volume').value);$('music-volume-output').textContent=$('music-volume').value+'%'};
- $('music-volume').onchange=()=>request('action','volume',{volume:+$('music-volume').value});
  $('music-auto').onchange=()=>request('action',$('music-auto').checked?'enable_auto':'disable_auto');
  document.querySelectorAll('[data-music-rating]').forEach(b=>b.onclick=()=>request('feedback',b.dataset.musicRating));
  $('music-send').onclick=()=>request('feedback','comment',{comment:$('music-comment').value.trim()});
@@ -106,7 +103,6 @@ export async function mountMusic({api,getState,show,toast}){
   const status={idle:'等待生成',pending:'准备播放…',playing:'正在播放',paused:'已暂停',stopped:'保持安静',ended:'播放结束',blocked:'点击播放开启声音',error:'播放失败，可重试',interrupted:'已中断，点击播放继续'};
   $('music-status').textContent=status[m.status]||'等待生成';
   $('music-auto').checked=s.music_auto_enabled!==false;
-  if(document.activeElement!==$('music-volume')){$('music-volume').value=m.volume??20;$('music-volume-output').textContent=(m.volume??20)+'%'}
   $('music-play').disabled=!m.track_id||m.status==='playing';
   $('music-pause').disabled=!['playing','pending'].includes(m.status);
   $('music-stop').disabled=!m.track_id||m.status==='stopped';

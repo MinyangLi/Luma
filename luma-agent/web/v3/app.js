@@ -22,9 +22,10 @@ function show(s){
  if(state?.session_id===s.session_id&&state.revision>s.revision)return;
  state=s;musicUI?.sync(s);const p=s.proposal,r=s.agent_result,working=s.analysis.status==='processing',pending=s.command?.status==='pending';
  const fresh=p&&Date.now()<p.expires_at_ms;
- $('source-badge').textContent=working?'正在看图分析':r?.engine==='vision_llm'?'视觉模型 + 个人记忆':r?.engine==='configuration_required'?'待配置视觉模型':r?.engine==='model_error'?'模型调用失败':'等待输入';
+ const memoryCount=r?.personal_memory_count??new Set([...(r?.retrieved||[]).filter(d=>d.kind!=='knowledge').map(d=>d.id),...(r?.music?.memory_ids||[])]).size;
+ $('source-badge').textContent=working?'正在看图分析':r?.engine==='vision_llm'?(memoryCount?`视觉模型 · 检索 ${memoryCount} 条个人记忆`:'视觉模型 · 无个人记忆'):r?.engine==='configuration_required'?'待配置视觉模型':r?.engine==='model_error'?'模型调用失败':'等待输入';
  $('suggestion-title').textContent=working?'正在理解你的感受并生成修改':r?.decision==='propose'?'本次环境方案':r?.decision==='hold'?'保持当前灯光':r?.decision==='ask'?'再说说你的感受':'让空间回应此刻的你';
- $('reply').textContent=working?'正在结合场景与个人记忆。':s.analysis.status==='error'?s.analysis.message:r?.reason||'录制一小段视频，再说说此刻的感受或想法。';
+ $('reply').textContent=working?'正在结合当前输入与场景。':s.analysis.status==='error'?s.analysis.message:r?.reason||'录制一小段视频，再说说此刻的感受或想法。';
  $('target-light').textContent=p?.target?`${p.target.brightness}% · ${p.target.temperature} K · ${p.target.color}`:'保持当前灯光';
  $('analyze').disabled=busy||working||pending||s.mode!=='assist';
  $('apply').disabled=busy||working||!fresh||p?.status!=='proposed'||s.mode!=='assist';
@@ -113,7 +114,7 @@ async function analyzeLive(){
   $('instruction').value=expression;$('goal').value='adaptive';
   if(state.mode!=='assist')await action('resume');
   await setContext();
-  liveInput.status('2 / 3 · 正在结合你的表达、场景与记忆生成修改…');
+  liveInput.status('2 / 3 · 正在结合你的表达与场景生成修改…');
   const sid=state.session_id,rid=await submitPerception(result.perception,expression),deadline=Date.now()+240000;
   let latest=state;
   while(latest.analysis.status==='processing'){
@@ -182,7 +183,7 @@ $('export').onclick=async()=>{try{const result=await api('/v1/export?session_id=
 async function history(){
  const data=await api('/v1/export?session_id='+encodeURIComponent(state.session_id));
  const memories=await api('/api/agent/memories?user_id='+encodeURIComponent(state.user_id));$('history-list').replaceChildren();
- for(const doc of memories.documents){const row=document.createElement('div');row.className='history-row';row.textContent=doc.kind.startsWith('music_')?(doc.kind==='music_preference'?doc.text:`音乐反馈：${doc.action} · ${doc.track_id||'安静'} · ${doc.volume??'—'}% ${doc.comment||''}`):doc.kind==='preference'?doc.text:`体验：${doc.final_light?.brightness??'—'}% / ${doc.final_light?.temperature??'—'} K，评分 ${doc.rating??'—'}`;$('history-list').append(row)}
+ for(const doc of memories.documents){const row=document.createElement('div');row.className='history-row';row.textContent=doc.kind.startsWith('music_')?(doc.kind==='music_preference'?doc.text:`音乐反馈：${doc.action} · ${doc.track_id||'安静'} ${doc.comment||''}`):doc.kind==='preference'?doc.text:`体验：${doc.final_light?.brightness??'—'}% / ${doc.final_light?.temperature??'—'} K，评分 ${doc.rating??'—'}`;$('history-list').append(row)}
  for(const [jobid,job] of Object.entries(state.memory_jobs)){if(['error','interrupted'].includes(job.status)){const b=document.createElement('button');b.textContent='重试记忆更新';b.onclick=()=>operation(async()=>{show(await api('/v1/retry-memory',{session_id:state.session_id,job_id:jobid}));await history()});$('history-list').append(b)}}
  for(const e of [...data.events].reverse()){const row=document.createElement('div');row.className='history-row';row.textContent=`${new Date(e.server_time_ms).toLocaleTimeString()} · ${e.event} · 状态 ${e.revision}`;$('history-list').append(row)}
 }

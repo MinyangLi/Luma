@@ -1,16 +1,16 @@
 # Luma 免费音频素材
 
-原本地曲库共 9 首：5 首完整音频、4 段 Apple/iTunes 官方免费试听（每段约 30 秒）。公开仓库只附带下列三首平静类音频；其余六首保留来源和元数据，可按根目录 README 在本机补齐，不作为公开文件再分发。现已接入 Luma 的音乐选择、默认播放与独立音乐反馈；曲库接口为 `/api/music/catalog`。
+曲库共 9 首。仓库附带 5 首完整音频，4 段 Apple/iTunes 官方试听（每段约 30 秒）可在本机运行 `python3 scripts/music_assets.py --download-missing` 获取（从仓库根目录执行）。现已接入 Luma 的音乐选择、默认播放与独立音乐反馈；曲库接口为 `/api/music/catalog`。
 
-免费获取与开放使用授权分别记录。官方试听片段是选曲参考，不作为已获授权的公开背景配乐；NCS 音源按其具体使用政策使用。
+免费获取与开放使用授权分别记录。官方试听片段是选曲参考，不作为已获授权的公开背景配乐。
 
 | 分类 | 曲目 | 版本 | 时长 | 本地文件 |
 |---|---|---|---|---|
 | 平静 | 月光 / Clair de lune — Claude Debussy / David O | 完整音频 | 6:22 | [calm-clair-de-lune.mp3](audio/calm-clair-de-lune.mp3) |
 | 平静 | 梦幻曲 / Rêverie — Claude Debussy / Simone Renzi | 完整音频 | 5:12 | [MP3](audio/calm-reverie.mp3) · [M4A 播放版](audio/calm-reverie.m4a) |
 | 平静 | 第一号吉姆诺佩迪 / Gymnopédie No. 1 — Erik Satie / Robin Alciatore | 完整音频 | 3:04 | [calm-gymnopedie-1.ogg](audio/calm-gymnopedie-1.ogg) |
-| 兴奋／开心 | Sky High — Elektronomia | 完整音频 | 3:56 | [happy-sky-high.mp3](audio/happy-sky-high.mp3) |
-| 兴奋／开心 | Invincible — DEAF KEV | 完整音频 | 4:40 | [happy-invincible.mp3](audio/happy-invincible.mp3) |
+| 兴奋／开心 | G大调弦乐小夜曲·第一乐章 / Eine kleine Nachtmusik: Allegro — W. A. Mozart / Advent Chamber Orchestra | 完整音频 | 5:55 | [happy-mozart-k525-allegro.ogg](audio/happy-mozart-k525-allegro.ogg) |
+| 兴奋／开心 | 艺人 / The Entertainer — Scott Joplin / Kevin MacLeod | 完整音频 | 3:13 | [happy-the-entertainer.ogg](audio/happy-the-entertainer.ogg) |
 | 兴奋／开心 | 第二圆舞曲 / The Second Waltz, Op. 99a — Dmitri Shostakovich / André Rieu & Johann Strauss Orchestra | 官方试听片段 | 0:30 | [happy-second-waltz-preview.m4a](audio/happy-second-waltz-preview.m4a) |
 | 愤怒 | Twilight of the Thunder God — Amon Amarth | 官方试听片段 | 0:30 | [angry-thunder-god-preview.m4a](audio/angry-thunder-god-preview.m4a) |
 | 愤怒 | Stranded — Gojira | 官方试听片段 | 0:30 | [angry-stranded-preview.m4a](audio/angry-stranded-preview.m4a) |
@@ -28,7 +28,7 @@ Clair de lune by Claude Debussy, performed by David O. Source: https://davidomus
 
 ### 梦幻曲 / Rêverie
 
-已补齐 MP3 的 ID3 文件头，解码后的音频采样与下载原文件一致。另提供 M4A/AAC 播放版；原下载备份未放入公开仓库。
+已补齐 MP3 的 ID3 文件头，解码后的音频采样与下载原文件一致。另提供 M4A/AAC 播放版。
 
 来源：https://orangefreesounds.com/reverie-debussy/
 
@@ -44,25 +44,21 @@ Recording released to public domain by Robin Alciatore; source requests Musopen 
 
 Gymnopédie No. 1 by Erik Satie, performed by Robin Alciatore. Musopen / Wikimedia Commons. Public domain.
 
-### Sky High
+### G大调弦乐小夜曲·第一乐章
 
-来源：https://ncs.io/skyhigh
+Mozart: Eine kleine Nachtmusik, K.525, I. Allegro. Performed by Advent Chamber Orchestra, 2005/2006. Al Goldstein Collection / Wikimedia Commons.
 
-NCS usage policy, https://ncs.io/usage-policy ; free download is not unrestricted redistribution.
+来源：https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg
 
-Song: Elektronomia - Sky High [NCS Release]
-Music provided by NoCopyrightSounds
-Free Download/Stream: https://ncs.io/skyhigh
+CC BY-SA 2.0：https://creativecommons.org/licenses/by-sa/2.0/ 。完整 OGG 原样保存，未修改录音；试听片段仅截取并转码，沿用该许可。
 
-### Invincible
+### 艺人 / The Entertainer
 
-来源：https://ncs.io/invincible
+Scott Joplin composition, performed by Kevin MacLeod (incompetech.com), ISRC USUAN1900059.
 
-NCS usage policy, https://ncs.io/usage-policy ; free download is not unrestricted redistribution.
+来源：https://commons.wikimedia.org/wiki/File:The_Entertainer_by_Kevin_MacLeod.ogg
 
-Song: DEAF KEV - Invincible [NCS Release]
-Music provided by NoCopyrightSounds
-Free Download/Stream: https://ncs.io/invincible
+CC BY 4.0：https://creativecommons.org/licenses/by/4.0/ 。完整 OGG 原样保存；试听片段仅截取并转码。
 
 ### 第二圆舞曲 / The Second Waltz, Op. 99a
 

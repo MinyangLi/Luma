@@ -10,7 +10,7 @@ from uuid import uuid4
 from . import schema
 from .storage import encode
 from .v3_core import Engine, APIError
-from .music import initial_music, music_command, CATEGORIES
+from .music import initial_music, music_command, model_music_data, CATEGORIES
 
 BASE = {"brightness": 65, "temperature": 4000, "color": "#EDC58C"}
 
@@ -31,6 +31,14 @@ class Simulation:
                 s["command"]["status"] = "interrupted"
             self.engine.sessions[sid] = s
             m = json.loads(meta)
+            if "music" in m:
+                m["music"] = model_music_data(m["music"])
+                if m["music"].get("action") == "volume":
+                    m["music"]["action"] = "keep"
+                m["music"]["reason"] = "播放已选曲目。"
+                if m["music"].get("track_id") and m["music"]["track_id"] not in agent.music.tracks:
+                    music_command(m, sid, {"action": "stop", "track_id": None,
+                                          "reason": "该曲目已从曲库移除，请选择新曲目。"}, "library_update")
             if m.get("music", {}).get("status") in ("pending", "playing"):
                 m["music"]["status"] = "interrupted"
             if m["analysis"]["status"] == "processing":
@@ -153,7 +161,7 @@ class Simulation:
                 if (choice.get("action") in ("play", "stop") and
                         current_music["revision"] == data["context"]["current_music"]["revision"]):
                     if not m.get("music_auto_enabled", True):
-                        choice = {"action": "stop", "track_id": None, "volume": current_music["volume"], "reason": "自动配乐已关闭。"}
+                        choice = {"action": "stop", "track_id": None, "reason": "自动配乐已关闭。"}
                     chosen = self.agent.music.tracks.get(choice.get("track_id"), {})
                     music_command(m, sid, {**choice, "category": chosen.get("category")}, "agent", result["decision_id"])
                 if result["decision"] == "propose":
@@ -185,6 +193,7 @@ class Simulation:
                 "proposal_render_context": copy.deepcopy(trial.get("render_context", {}))}
 
     def music_call(self, kind, raw):
+        schema.require("volume" not in raw, "音乐接口不支持此参数")
         rid = schema.uuid_value(raw.get("request_id"))
         sid = raw.get("session_id")
         with self.lock:
@@ -219,10 +228,10 @@ class Simulation:
                     music["feedback_id"] = eid; music["feedback_action"] = action
                     music["revision"] += 1
                 elif kind == "action":
-                    schema.require(action in ("play", "pause", "stop", "next", "select", "volume", "disable_auto", "enable_auto"), "音乐操作无效")
+                    schema.require(action in ("play", "pause", "stop", "next", "select", "disable_auto", "enable_auto"), "音乐操作无效")
                     snapshot = {**music, "scope": music.get("scope", m["context"]), "session_id": sid,
                                 "emotion": (m.get("perception") or {}).get("emotion"), "user_expression": m.get("instruction", "")}
-                    choice = {"action": action, "track_id": music.get("track_id"), "volume": music["volume"]}
+                    choice = {"action": action, "track_id": music.get("track_id")}
                     event = None
                     if action in ("select", "next", "play"):
                         tid = raw.get("track_id", music.get("track_id"))
@@ -236,9 +245,6 @@ class Simulation:
                         schema.require(isinstance(tid, str) and tid in self.agent.music.tracks, "请选择曲目")
                         choice.update(action="play", track_id=tid, category=self.agent.music.tracks[tid]["category"])
                         event = "skip" if action == "next" else "select" if action == "select" else None
-                    elif action == "volume":
-                        choice["volume"] = round(schema.number(raw.get("volume"), 0, 100, "volume"))
-                        event = "volume"
                     elif action in ("stop", "disable_auto"):
                         choice["action"] = "stop"
                         event = "silence_once" if action == "stop" else action
@@ -248,7 +254,7 @@ class Simulation:
                     if event:
                         if event == "select":
                             snapshot.update(track_id=choice["track_id"], category=choice["category"], played=False)
-                        self.agent.music.remember(m["user_id"], snapshot, event, comment, choice["volume"])
+                        self.agent.music.remember(m["user_id"], snapshot, event, comment)
                     if action in ("enable_auto", "disable_auto"):
                         m["music_auto_enabled"] = action == "enable_auto"
                     music_command(m, sid, choice, "user")

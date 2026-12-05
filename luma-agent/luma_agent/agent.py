@@ -12,7 +12,7 @@ from .retrieval import Retriever, scope_matches
 from .storage import encode, now
 from .scenes import SceneStore, PARAMETER_CONTRACT
 from .feedback_scale import feedback_scale, positive
-from .music import Music
+from .music import Music, model_music_data
 
 DECISION_PROMPT = Path(__file__).with_name("prompts").joinpath("environment.txt").read_text()
 
@@ -92,7 +92,7 @@ class Agent:
                 limits = self.constraints(retrieval["preferences"])
             except schema.ValidationError:
                 result.update(decision="ask", reason="当前适用的明确偏好互相冲突，请修改偏好范围。")
-            data = {"context": request, "parameter_contract": PARAMETER_CONTRACT,
+            data = {"context": {**request, "current_music": model_music_data(request["current_music"])}, "parameter_contract": PARAMETER_CONTRACT,
                     "retrieved_data": retrieval["items"], "personal_preferences": retrieval["preferences"],
                     "mandatory_constraints": limits, "feedback_scale": scale,
                     "scene_references": bundle}
@@ -109,10 +109,16 @@ class Agent:
             engine = "vision_llm" if not result.pop("failed", False) else "model_error"
         explicit_ids = [p["id"] for p in retrieval["preferences"] if p["status"] == "active" and p["evidence_level"] == "explicit"]
         result["memory_ids"] = list(dict.fromkeys(result["memory_ids"] + explicit_ids))
+        result["evidence_ids"] = list(dict.fromkeys(result.get("evidence_ids", []) + explicit_ids))
+        personal_ids = {d["id"] for d in retrieval["items"] if d["kind"] != "knowledge"}
+        personal_ids.update(d["id"] for d in retrieval["preferences"])
+        personal_ids.update(d["id"] for d in scale["observations"])
+        personal_ids.update(d["id"] for d in data["music_context"]["memories"] + data["music_context"]["preferences"])
         response = {
             "decision_id": identifier("decision"), "request_id": request["request_id"],
             **result, "duration": 4, "engine": engine, "model": self.config.vision_model,
             "retrieval_mode": retrieval["mode"], "scope": request["scope"], "warnings": warnings,
+            "personal_memory_count": len(personal_ids),
             "retrieved": retrieval["items"], "feedback_scale": scale,
             "audit": {"system_prompt_file": "luma_agent/prompts/environment.txt",
                       "system_prompt_sha256": hashlib.sha256(DECISION_PROMPT.encode()).hexdigest(),
@@ -141,7 +147,7 @@ class Agent:
                 reason = schema.text(answer.get("reason"), "reason", 500)
                 basis = schema.text(answer.get("scale_basis"), "scale_basis", 800)
                 ids = answer.get("evidence_ids")
-                schema.require(isinstance(ids, list) and all(isinstance(x, str) and x in allowed_ids for x in ids), "引用了未知记忆")
+                schema.require(isinstance(ids, list) and all(isinstance(x, str) and x in allowed_ids for x in ids), "引用了未知依据")
                 references = answer.get("visual_reference_ids")
                 schema.require(isinstance(references, list) and all(isinstance(x, str) and x in image_ids for x in references)
                                and "current" in references and len(set(references)) >= 2, "必须引用当前图和至少一张参数参考图")
@@ -160,9 +166,12 @@ class Agent:
                     music = self.music.validate(answer.get("music"), data["music_context"])
                 except schema.ValidationError as error:
                     warnings.append("音乐建议未执行：" + str(error))
-                    music = {"action": "keep", "track_id": None, "volume": 0,
+                    music = {"action": "keep", "track_id": None,
                              "reason": "本次音乐建议无效，保留当前播放状态。", "memory_ids": []}
-                return {"decision": decision, "target": target, "reason": reason, "memory_ids": ids, "music": music,
+                knowledge_ids = {d["id"] for d in data["retrieved_data"] if d["kind"] == "knowledge"}
+                return {"decision": decision, "target": target, "reason": reason,
+                        "evidence_ids": ids, "knowledge_ids": [i for i in ids if i in knowledge_ids],
+                        "memory_ids": [i for i in ids if i not in knowledge_ids], "music": music,
                         "visual_reference_ids": references, "scale_basis": basis, "model_output": answer}
             except ProviderError as error:
                 # Missing credentials, incompatible models and transport errors must

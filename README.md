@@ -20,6 +20,8 @@ python3 -B -m luma_agent.server
 
 已保存的三种情绪演示：<http://127.0.0.1:8787/results/video-demo/>；成片：<http://127.0.0.1:8787/results/video-demo/film/>。这些页面可查看既有结果，不需要重新调用模型。
 
+新版英文 demo 的制作脚本在 `luma-agent/examples/`。本地成片路径为 `luma-agent/results/complete-demo-en/Luma-demo-English.mp4`。复现剪辑需要本地的三段视频、场景渲染和反馈记录。含官方试听配乐的成片仅保存在本机。
+
 ## 跑完整流程
 
 ### 1. 配置 Agent
@@ -70,7 +72,7 @@ python -m uvicorn emotion_module.api:app --host 127.0.0.1 --port 8765 --workers 
 
 ### 4. 补齐本地曲库
 
-仓库内附带三首平静类音频，以及全部九首的曲目清单、来源和署名。两首 NCS 音源与四段 Apple 官方试听未作为公开文件再分发。要在自己的电脑恢复原有曲库，请先阅读 [音乐来源与使用条件](luma-agent/data/music-library/README.md)，在仓库根目录运行：
+仓库附带五首完整录音（三首平静类、两首欢快类），以及全部九首的曲目清单、来源和署名。四段 Apple 官方试听可按需下载到本机。要在自己的电脑恢复原有曲库，请先阅读 [音乐来源与使用条件](luma-agent/data/music-library/README.md)，在仓库根目录运行：
 
 ```sh
 python3 scripts/music_assets.py --list

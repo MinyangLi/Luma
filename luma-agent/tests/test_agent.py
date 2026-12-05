@@ -58,6 +58,18 @@ class AgentTests(unittest.TestCase):
         result=self.decide()
         self.assertEqual(result['target'],self.provider.answer['target'])
 
+    def test_builtin_knowledge_is_not_personal_memory(self):
+        knowledge_id='knowledge-calibration'
+        self.provider.answer={'decision':'propose','target':{'brightness':55,'temperature':3700,'color':'#E8B58A'},
+                              'reason':'首次试用','scale_basis':'暂无个人反馈','evidence_ids':[knowledge_id],
+                              'visual_reference_ids':['current','brightness-55']}
+        result=self.decide()
+        self.assertEqual(result['evidence_ids'],[knowledge_id])
+        self.assertEqual(result['knowledge_ids'],[knowledge_id])
+        self.assertEqual(result['memory_ids'],[])
+        self.assertEqual(result['personal_memory_count'],0)
+        self.assertEqual(result['feedback_scale']['sample_count'],0)
+
     def test_feedback_changes_next_input_scale_not_weights(self):
         trial, saved=self.retain()
         result=self.decide()
